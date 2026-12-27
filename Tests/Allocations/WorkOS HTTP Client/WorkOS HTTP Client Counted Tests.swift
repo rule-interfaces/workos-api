@@ -18,12 +18,14 @@
             let token: WorkOS.Token = "token"
             let origin = IETF.RFC.`3986`.URI(unchecked: "https://api.workos.com")
             Self.record("WorkOS.origin(of:)", expected: 3) { Benchmark.consume(WorkOS.origin(of: .production)) }
-            Self.record("WorkOS.client(key:at:over:)", expected: 12) {
+            // CEILING: the Bearer value, its field and the two steps of the client that it is added to.
+            Self.record("WorkOS.client(key:at:over:)", expected: 14) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try WorkOS.client(key: key, at: origin, over: network))
                 } catch {}
             }
-            Self.record("WorkOS.client(token:at:over:)", expected: 12) {
+            // CEILING: the Bearer value, its field and the two steps of the client that it is added to.
+            Self.record("WorkOS.client(token:at:over:)", expected: 14) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try WorkOS.client(token: token, at: origin, over: network))
                 } catch {}

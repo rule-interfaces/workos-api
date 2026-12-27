@@ -8,7 +8,7 @@
         @Test
         func `Shape of a joined list`() {
             // CEILING: the shape is an indirect enumeration that names the element's shape, so it is built in boxes.
-            Self.record("WorkOS.Joined.Fields.shape", expected: 12) { Benchmark.consume(WorkOS.Joined<String>.fields.shape) }
+            Self.record("WorkOS.Joined.Fields.shape", expected: 2) { Benchmark.consume(WorkOS.Joined<String>.fields.shape) }
         }
     }
 #endif

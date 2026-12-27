@@ -1,0 +1,339 @@
+public import HTTP
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+public import JSON
+public import JSON_Macros
+public import WorkOS_Types
+public import WorkOS_Types_1
+
+extension WorkOSContracts3.UserManagement.Users.EmailVerification {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Send: Send.Interface, Sendable {
+        public protocol Interface {
+            func create(id: String, _ request: WorkOSContracts3.UserManagement.Users.EmailVerification.Send.Request.Create) async throws(WorkOS.Failure) -> WorkOS.SendVerificationEmailResponse
+        }
+    }
+}
+
+extension WorkOSContracts3.UserManagement.Users.EmailVerification.Send: HTTP.Interface {}
+
+extension WorkOSContracts3.UserManagement.Users.EmailVerification.Send.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "user_management/users"
+        \.id
+        "email_verification/send"
+        HTTP.Body.json(WorkOSContracts3.UserManagement.Users.EmailVerification.Send.Request.Create.self)
+    }
+}
+
+extension WorkOSContracts3.UserManagement.Users.EmailVerification.Send {
+    public enum Request {}
+}
+
+extension WorkOSContracts3.UserManagement.Users.EmailVerification.Send.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var locale: WorkOSContracts3.UserManagement.Users.EmailVerification.Send.Request.Create.Locale?
+
+        public init(locale: WorkOSContracts3.UserManagement.Users.EmailVerification.Send.Request.Create.Locale? = nil) {
+            self.locale = locale
+        }
+    }
+}
+
+extension WorkOSContracts3.UserManagement.Users.EmailVerification.Send.Request.Create.Locale {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "af": .af
+            case "am": .am
+            case "ar": .ar
+            case "bg": .bg
+            case "bn": .bn
+            case "bs": .bs
+            case "ca": .ca
+            case "cs": .cs
+            case "da": .da
+            case "de": .de
+            case "de-DE": .deDe
+            case "el": .el
+            case "en": .en
+            case "en-AU": .enAu
+            case "en-CA": .enCa
+            case "en-GB": .enGb
+            case "en-US": .enUs
+            case "es": .es
+            case "es-419": .es419
+            case "es-ES": .esEs
+            case "es-US": .esUs
+            case "et": .et
+            case "fa": .fa
+            case "fi": .fi
+            case "fil": .fil
+            case "fr": .fr
+            case "fr-BE": .frBe
+            case "fr-CA": .frCa
+            case "fr-FR": .frFr
+            case "fy": .fy
+            case "gl": .gl
+            case "gu": .gu
+            case "ha": .ha
+            case "he": .he
+            case "hi": .hi
+            case "hr": .hr
+            case "hu": .hu
+            case "hy": .hy
+            case "id": .id
+            case "is": .`is`
+            case "it": .it
+            case "it-IT": .itIt
+            case "ja": .ja
+            case "jv": .jv
+            case "ka": .ka
+            case "kk": .kk
+            case "km": .km
+            case "kn": .kn
+            case "ko": .ko
+            case "lt": .lt
+            case "lv": .lv
+            case "mk": .mk
+            case "ml": .ml
+            case "mn": .mn
+            case "mr": .mr
+            case "ms": .ms
+            case "my": .my
+            case "nb": .nb
+            case "ne": .ne
+            case "nl": .nl
+            case "nl-BE": .nlBe
+            case "nl-NL": .nlNl
+            case "nn": .nn
+            case "no": .no
+            case "pa": .pa
+            case "pl": .pl
+            case "pt": .pt
+            case "pt-BR": .ptBr
+            case "pt-PT": .ptPt
+            case "ro": .ro
+            case "ru": .ru
+            case "sk": .sk
+            case "sl": .sl
+            case "sq": .sq
+            case "sr": .sr
+            case "sv": .sv
+            case "sw": .sw
+            case "ta": .ta
+            case "te": .te
+            case "th": .th
+            case "tr": .tr
+            case "uk": .uk
+            case "ur": .ur
+            case "uz": .uz
+            case "vi": .vi
+            case "zh": .zh
+            case "zh-CN": .zhCn
+            case "zh-HK": .zhHk
+            case "zh-TW": .zhTw
+            case "zu": .zu
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .af: "af"
+        case .am: "am"
+        case .ar: "ar"
+        case .bg: "bg"
+        case .bn: "bn"
+        case .bs: "bs"
+        case .ca: "ca"
+        case .cs: "cs"
+        case .da: "da"
+        case .de: "de"
+        case .deDe: "de-DE"
+        case .el: "el"
+        case .en: "en"
+        case .enAu: "en-AU"
+        case .enCa: "en-CA"
+        case .enGb: "en-GB"
+        case .enUs: "en-US"
+        case .es: "es"
+        case .es419: "es-419"
+        case .esEs: "es-ES"
+        case .esUs: "es-US"
+        case .et: "et"
+        case .fa: "fa"
+        case .fi: "fi"
+        case .fil: "fil"
+        case .fr: "fr"
+        case .frBe: "fr-BE"
+        case .frCa: "fr-CA"
+        case .frFr: "fr-FR"
+        case .fy: "fy"
+        case .gl: "gl"
+        case .gu: "gu"
+        case .ha: "ha"
+        case .he: "he"
+        case .hi: "hi"
+        case .hr: "hr"
+        case .hu: "hu"
+        case .hy: "hy"
+        case .id: "id"
+        case .`is`: "is"
+        case .it: "it"
+        case .itIt: "it-IT"
+        case .ja: "ja"
+        case .jv: "jv"
+        case .ka: "ka"
+        case .kk: "kk"
+        case .km: "km"
+        case .kn: "kn"
+        case .ko: "ko"
+        case .lt: "lt"
+        case .lv: "lv"
+        case .mk: "mk"
+        case .ml: "ml"
+        case .mn: "mn"
+        case .mr: "mr"
+        case .ms: "ms"
+        case .my: "my"
+        case .nb: "nb"
+        case .ne: "ne"
+        case .nl: "nl"
+        case .nlBe: "nl-BE"
+        case .nlNl: "nl-NL"
+        case .nn: "nn"
+        case .no: "no"
+        case .pa: "pa"
+        case .pl: "pl"
+        case .pt: "pt"
+        case .ptBr: "pt-BR"
+        case .ptPt: "pt-PT"
+        case .ro: "ro"
+        case .ru: "ru"
+        case .sk: "sk"
+        case .sl: "sl"
+        case .sq: "sq"
+        case .sr: "sr"
+        case .sv: "sv"
+        case .sw: "sw"
+        case .ta: "ta"
+        case .te: "te"
+        case .th: "th"
+        case .tr: "tr"
+        case .uk: "uk"
+        case .ur: "ur"
+        case .uz: "uz"
+        case .vi: "vi"
+        case .zh: "zh"
+        case .zhCn: "zh-CN"
+        case .zhHk: "zh-HK"
+        case .zhTw: "zh-TW"
+        case .zu: "zu"
+        case .other(let value): value
+        }
+    }
+}
+
+extension WorkOSContracts3.UserManagement.Users.EmailVerification.Send.Request.Create {
+    public enum Locale: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case af
+        case am
+        case ar
+        case bg
+        case bn
+        case bs
+        case ca
+        case cs
+        case da
+        case de
+        case deDe
+        case el
+        case en
+        case enAu
+        case enCa
+        case enGb
+        case enUs
+        case es
+        case es419
+        case esEs
+        case esUs
+        case et
+        case fa
+        case fi
+        case fil
+        case fr
+        case frBe
+        case frCa
+        case frFr
+        case fy
+        case gl
+        case gu
+        case ha
+        case he
+        case hi
+        case hr
+        case hu
+        case hy
+        case id
+        case `is`
+        case it
+        case itIt
+        case ja
+        case jv
+        case ka
+        case kk
+        case km
+        case kn
+        case ko
+        case lt
+        case lv
+        case mk
+        case ml
+        case mn
+        case mr
+        case ms
+        case my
+        case nb
+        case ne
+        case nl
+        case nlBe
+        case nlNl
+        case nn
+        case no
+        case pa
+        case pl
+        case pt
+        case ptBr
+        case ptPt
+        case ro
+        case ru
+        case sk
+        case sl
+        case sq
+        case sr
+        case sv
+        case sw
+        case ta
+        case te
+        case th
+        case tr
+        case uk
+        case ur
+        case uz
+        case vi
+        case zh
+        case zhCn
+        case zhHk
+        case zhTw
+        case zu
+        case other(String)
+    }
+}

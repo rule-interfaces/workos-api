@@ -1,0 +1,32 @@
+#if (os(macOS) || os(Linux)) && !DEBUG
+    import Benchmark
+    import HTTP
+    import HTTP_Client
+    import IETF_RFC_3986
+    import IETF_RFC_9110
+    import Testing
+    import WorkOS
+    import WorkOS_HTTP_Client
+
+    extension Allocations {
+        @Test
+        func `Origin and client`() {
+            let network = HTTP.Client { _ throws(HTTP.Client.Error) in
+                IETF.RFC.`9110`.Message.Response(status: .ok, headers: [], content: [])
+            }
+            let key: WorkOS.Key = "sk_test"
+            let token: WorkOS.Token = "token"
+            Self.record("WorkOS.origin(of:)", expected: 3) { Benchmark.consume(WorkOS.origin(of: .production)) }
+            Self.record("WorkOS.client(key:at:over:)", expected: 12) {
+                do throws(IETF.RFC.`9110`.Field.Error) {
+                    Benchmark.consume(try WorkOS.client(key: key, over: network))
+                } catch {}
+            }
+            Self.record("WorkOS.client(token:at:over:)", expected: 12) {
+                do throws(IETF.RFC.`9110`.Field.Error) {
+                    Benchmark.consume(try WorkOS.client(token: token, over: network))
+                } catch {}
+            }
+        }
+    }
+#endif

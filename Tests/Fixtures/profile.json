@@ -1,0 +1,409 @@
+{
+  "namespace": "WorkOS",
+  "types": {
+    "CreateOAuthApplicationDto": "CreateOAuthApplication",
+    "CreateM2MApplicationDto": "CreateM2MApplication",
+    "UpdateAuditLogsRetentionDto": "UpdateAuditLogsRetention",
+    "ReplaceGroupRoleAssignmentEntryDto": "ReplaceGroupRoleAssignmentEntry",
+    "PatchRoleAssignmentEntryDto": "PatchRoleAssignmentEntry",
+    "CreateConnectionKeyPairDto": "CreateConnectionKeyPair",
+    "CreateConnectionSamlOptionsDto": "CreateConnectionSamlOptions",
+    "CreateConnectionOidcOptionsDto": "CreateConnectionOidcOptions",
+    "CreateConnectionStandardAttributesDto": "CreateConnectionStandardAttributes",
+    "CreateConnectionAttributeMapsDto": "CreateConnectionAttributeMaps",
+    "PatchConnectionSamlOptionsDto": "PatchConnectionSamlOptions",
+    "PatchConnectionOidcOptionsDto": "PatchConnectionOidcOptions",
+    "PatchConnectionStandardAttributesDto": "PatchConnectionStandardAttributes",
+    "PatchConnectionAttributeMapsDto": "PatchConnectionAttributeMaps",
+    "OrganizationDomainDataDto": "OrganizationDomainData",
+    "ApiKeyInstallationDto": "ApiKeyInstallation",
+    "CustomProviderDefinitionDto": "CustomProviderDefinition",
+    "UpdateCustomProviderDefinitionDto": "UpdateCustomProviderDefinition",
+    "AuditLogEventActorDto": "AuditLogEventActor",
+    "AuditLogEventTargetDto": "AuditLogEventTarget",
+    "AuditLogEventContextDto": "AuditLogEventContext",
+    "AuditLogEventDto": "AuditLogEvent",
+    "AuditLogSchemaActorDto": "AuditLogSchemaActor",
+    "AuditLogSchemaTargetDto": "AuditLogSchemaTarget",
+    "UserlandUser": "User",
+    "UserlandUserOrganizationMembershipBaseWithUser": "UserOrganizationMembershipBaseWithUser",
+    "UserlandUserOrganizationMembershipBaseWithUserList": "UserOrganizationMembershipBaseWithUserList",
+    "UserlandUserOrganizationMembershipBaseList": "UserOrganizationMembershipBaseList",
+    "UserlandUserAuthenticationFactorList": "UserAuthenticationFactorList",
+    "UserlandUserAuthenticationFactorEnrollResponse": "UserAuthenticationFactorEnrollResponse",
+    "UserlandUserInvite": "UserInvite",
+    "UserlandUserInviteList": "UserInviteList",
+    "UserlandUserOrganizationMembership": "UserOrganizationMembership",
+    "UserlandUserOrganizationMembershipList": "UserOrganizationMembershipList",
+    "UserlandUserList": "UserList",
+    "UserlandAuthenticateResponse": "AuthenticateResponse",
+    "AuditLogActionJson": "AuditLogAction",
+    "AuditLogExportJson": "AuditLogExport",
+    "AuditLogSchemaJson": "AuditLogSchema",
+    "AuditLogsRetentionJson": "AuditLogsRetention",
+    "WebhookEndpointJson": "WebhookEndpoint",
+    "EventSchema": "Event",
+    "Object": "VaultObject",
+    "ObjectMetadata": "VaultObjectMetadata",
+    "ObjectSummary": "VaultObjectSummary",
+    "ObjectVersion": "VaultObjectVersion",
+    "ObjectWithoutValue": "VaultObjectWithoutValue",
+    "ObjectListResponse": "VaultObjectList",
+    "DeleteObjectResponse": "DeleteVaultObjectResponse",
+    "RedirectUriDto": "RedirectUriInput",
+    "DataIntegrationCredentialsDto": "DataIntegrationCredentialsInput",
+    "EventContextDto": "EventContext",
+    "EventContextActorDto": "EventContextActor"
+  },
+  "corrections": {
+    "components": {
+      "schemas": {
+        "AuditLogEventActorDto": {
+          "properties": {
+            "metadata": {
+              "patternProperties": null,
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "AuditLogEventTargetDto": {
+          "properties": {
+            "metadata": {
+              "patternProperties": null,
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "AuditLogEventDto": {
+          "properties": {
+            "metadata": {
+              "patternProperties": null,
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 500
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "ConnectionList": {
+          "required": [
+            "object",
+            "data",
+            "list_metadata"
+          ]
+        },
+        "DirectoryList": {
+          "required": [
+            "object",
+            "data",
+            "list_metadata"
+          ]
+        },
+        "DirectoryGroupList": {
+          "required": [
+            "object",
+            "data",
+            "list_metadata"
+          ]
+        },
+        "DirectoryUserList": {
+          "required": [
+            "object",
+            "data",
+            "list_metadata"
+          ]
+        },
+        "OrganizationList": {
+          "required": [
+            "object",
+            "data",
+            "list_metadata"
+          ]
+        },
+        "UpdateUserlandUserOrganizationMembershipDto": {
+          "oneOf": null,
+          "type": "object",
+          "properties": {
+            "role_slug": {
+              "type": "string",
+              "description": "A single role identifier. Defaults to `member` or the explicit default role. Mutually exclusive with `role_slugs`.",
+              "example": "admin"
+            },
+            "role_slugs": {
+              "description": "An array of role identifiers. Limited to one role when Multiple Roles is disabled. Mutually exclusive with `role_slug`.",
+              "example": [
+                "admin"
+              ],
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "/authorization/organizations/{organizationId}/default_role": {
+        "x-place": "/authorization/organizations/{id}/default_role"
+      },
+      "/authorization/organizations/{organizationId}/roles": {
+        "x-place": "/authorization/organizations/{id}/roles"
+      },
+      "/authorization/organizations/{organizationId}/roles/{slug}": {
+        "x-place": "/authorization/organizations/{id}/roles/{slug}"
+      },
+      "/authorization/organizations/{organizationId}/roles/{slug}/permissions": {
+        "x-place": "/authorization/organizations/{id}/roles/{slug}/permissions"
+      },
+      "/authorization/organizations/{organizationId}/roles/{slug}/permissions/{permissionSlug}": {
+        "x-place": "/authorization/organizations/{id}/roles/{slug}/permissions/{permissionSlug}"
+      },
+      "/authorization/organizations/{organization_id}/resources/{resource_type_slug}/{external_id}": {
+        "x-place": "/authorization/organizations/{id}/resources/{resource_type_slug}/{external_id}"
+      },
+      "/authorization/organizations/{organization_id}/resources/{resource_type_slug}/{external_id}/organization_memberships": {
+        "x-place": "/authorization/organizations/{id}/resources/{resource_type_slug}/{external_id}/organization_memberships"
+      },
+      "/authorization/organizations/{organization_id}/resources/{resource_type_slug}/{external_id}/role_assignments": {
+        "x-place": "/authorization/organizations/{id}/resources/{resource_type_slug}/{external_id}/role_assignments"
+      },
+      "/connections/{connectionId}/saml_idp_signing_certs": {
+        "x-place": "/connections/{id}/saml_idp_signing_certs"
+      },
+      "/connections/{connectionId}/saml_idp_signing_certs/{certificateId}": {
+        "x-place": "/connections/{id}/saml_idp_signing_certs/{certificateId}"
+      },
+      "/connections/{connectionId}/saml_sp_encryption_certs": {
+        "x-place": "/connections/{id}/saml_sp_encryption_certs"
+      },
+      "/connections/{connectionId}/saml_sp_encryption_certs/{certificateId}": {
+        "x-place": "/connections/{id}/saml_sp_encryption_certs/{certificateId}"
+      },
+      "/connections/{connectionId}/saml_sp_signing_cert": {
+        "x-place": "/connections/{id}/saml_sp_signing_cert"
+      },
+      "/connections/{connectionId}/saml_sp_signing_cert/{certificateId}": {
+        "x-place": "/connections/{id}/saml_sp_signing_cert/{certificateId}"
+      },
+      "/directories/{directoryId}/groups": {
+        "x-place": "/directories/{id}/groups"
+      },
+      "/directories/{directoryId}/groups/{groupId}": {
+        "x-place": "/directories/{id}/groups/{groupId}"
+      },
+      "/directories/{directoryId}/users": {
+        "x-place": "/directories/{id}/users"
+      },
+      "/directories/{directoryId}/users/{userId}": {
+        "x-place": "/directories/{id}/users/{userId}"
+      },
+      "/organizations/{organizationId}/api_keys": {
+        "x-place": "/organizations/{id}/api_keys"
+      },
+      "/organizations/{organizationId}/data_integration_configurations": {
+        "x-place": "/organizations/{id}/data_integration_configurations"
+      },
+      "/organizations/{organizationId}/data_integration_configurations/{slug}": {
+        "x-place": "/organizations/{id}/data_integration_configurations/{slug}"
+      },
+      "/organizations/{organizationId}/feature-flags": {
+        "x-place": "/organizations/{id}/feature-flags"
+      },
+      "/organizations/{organizationId}/groups": {
+        "x-place": "/organizations/{id}/groups"
+      },
+      "/organizations/{organizationId}/groups/{groupId}": {
+        "x-place": "/organizations/{id}/groups/{groupId}"
+      },
+      "/organizations/{organizationId}/groups/{groupId}/organization-memberships": {
+        "x-place": "/organizations/{id}/groups/{groupId}/organization-memberships"
+      },
+      "/organizations/{organizationId}/groups/{groupId}/organization-memberships/{omId}": {
+        "x-place": "/organizations/{id}/groups/{groupId}/organization-memberships/{omId}"
+      },
+      "/organizations/{organization_id}/authorized_applications": {
+        "x-place": "/organizations/{id}/authorized_applications"
+      },
+      "/organizations/{organization_id}/connected_accounts/{slug}": {
+        "x-place": "/organizations/{id}/connected_accounts/{slug}"
+      },
+      "/organizations/{organization_id}/data_providers": {
+        "x-place": "/organizations/{id}/data_providers"
+      },
+      "/organizations/{organization_id}/issuer_trusts": {
+        "x-place": "/organizations/{id}/issuer_trusts"
+      },
+      "/organizations/{organization_id}/issuer_trusts/{id}": {
+        "x-place": "/organizations/{id}/issuer_trusts/{issuerTrustId}"
+      },
+      "/organizations/{organization_id}/it_contacts": {
+        "x-place": "/organizations/{id}/it_contacts"
+      },
+      "/organizations/{organization_id}/it_contacts/{contact_id}": {
+        "x-place": "/organizations/{id}/it_contacts/{contact_id}"
+      },
+      "/organizations/{organization_id}/it_contacts/{contact_id}/invite": {
+        "x-place": "/organizations/{id}/it_contacts/{contact_id}/invite"
+      },
+      "/organizations/{organization_id}/it_contacts/{contact_id}/revoke": {
+        "x-place": "/organizations/{id}/it_contacts/{contact_id}/revoke"
+      },
+      "/user_management/organization_memberships/{omId}/groups": {
+        "x-place": "/user_management/organization_memberships/{id}/groups"
+      },
+      "/user_management/users/{userId}/api_keys": {
+        "x-place": "/user_management/users/{id}/api_keys"
+      },
+      "/user_management/users/{userId}/feature-flags": {
+        "x-place": "/user_management/users/{id}/feature-flags"
+      },
+      "/user_management/users/{user_id}/authorized_applications": {
+        "x-place": "/user_management/users/{id}/authorized_applications"
+      },
+      "/user_management/users/{user_id}/authorized_applications/{application_id}": {
+        "x-place": "/user_management/users/{id}/authorized_applications/{application_id}"
+      },
+      "/user_management/users/{user_id}/connected_accounts/{slug}": {
+        "x-place": "/user_management/users/{id}/connected_accounts/{slug}"
+      },
+      "/user_management/users/{user_id}/data_providers": {
+        "x-place": "/user_management/users/{id}/data_providers"
+      },
+      "/user_management/users/{user_id}/pending_auths/revoke": {
+        "x-place": "/user_management/users/{id}/pending_auths/revoke"
+      },
+      "/user_management/users/{userlandUserId}/auth_factors": {
+        "x-place": "/user_management/users/{id}/auth_factors"
+      }
+    }
+  },
+  "operations": {
+    "PUT /connect/applications/{id}": "update",
+    "PUT /data-integrations/{slug}": "update",
+    "PUT /data-integrations/{slug}/organization": "update",
+    "PUT /organizations/{id}": "update",
+    "PUT /organizations/{organization_id}/connected_accounts/{slug}": "update",
+    "PUT /radar/attempts/{id}": "update",
+    "PUT /user_management/jwt_template": "update",
+    "PUT /user_management/organization_memberships/{id}": "update",
+    "PUT /user_management/users/{id}": "update",
+    "PUT /user_management/users/{user_id}/connected_accounts/{slug}": "update",
+    "PUT /vault/v1/keys/{id}": "update",
+    "PUT /vault/v1/kv/{id}": "update"
+  },
+  "steps": {
+    "/agents/blueprints/{agent_blueprint_id}": "agentBlueprint",
+    "/agents/instances/{agent_instance_id}": "agentInstance",
+    "/agents/registrations/{id}": "registration",
+    "/agents/sessions/{agent_instance_session_id}": "agentInstanceSession",
+    "/api_keys/{id}": "apiKey",
+    "/audit_logs/actions/{actionName}": "action",
+    "/audit_logs/exports/{auditLogExportId}": "export",
+    "/auth/challenges/{id}": "challenge",
+    "/auth/factors/{id}": "factor",
+    "/authorization/groups/{group_id}": "group",
+    "/authorization/groups/{group_id}/role_assignments/{role_assignment_id}": "roleAssignment",
+    "/authorization/organization_memberships/{organization_membership_id}": "organizationMembership",
+    "/authorization/organization_memberships/{organization_membership_id}/resources/{resource_id}": "resource",
+    "/authorization/organization_memberships/{organization_membership_id}/resources/{resource_type_slug}/{external_id}": "externalResource",
+    "/authorization/organization_memberships/{organization_membership_id}/role_assignments/{role_assignment_id}": "roleAssignment",
+    "/authorization/organizations/{id}": "organization",
+    "/authorization/organizations/{id}/roles/{slug}": "role",
+    "/authorization/organizations/{id}/roles/{slug}/permissions/{permissionSlug}": "permission",
+    "/authorization/organizations/{id}/resources/{resource_type_slug}/{external_id}": "externalResource",
+    "/authorization/permissions/{slug}": "permission",
+    "/authorization/resources/{resource_id}": "resource",
+    "/authorization/roles/{slug}": "role",
+    "/connect/applications/{id}": "application",
+    "/connect/client_secrets/{id}": "clientSecret",
+    "/connections/{id}": "connection",
+    "/connections/{id}/saml_idp_signing_certs/{certificateId}": "samlIdpSigningCert",
+    "/connections/{id}/saml_sp_encryption_certs/{certificateId}": "samlSpEncryptionCert",
+    "/connections/{id}/saml_sp_signing_cert/{certificateId}": "samlSpSigningCert",
+    "/data-integrations/{slug}": "dataIntegration",
+    "/directories/{id}": "directory",
+    "/directories/{id}/groups/{groupId}": "group",
+    "/directories/{id}/users/{userId}": "user",
+    "/directory_groups/{id}": "directoryGroup",
+    "/directory_users/{id}": "directoryUser",
+    "/feature-flags/{slug}": "featureFlag",
+    "/feature-flags/{slug}/targets/{resourceId}": "target",
+    "/organization_domains/{id}": "organizationDomain",
+    "/organizations/external_id/{external_id}": "externalId",
+    "/organizations/{id}": "organization",
+    "/organizations/{id}/data_integration_configurations/{slug}": "dataIntegrationConfiguration",
+    "/organizations/{id}/groups/{groupId}": "group",
+    "/organizations/{id}/groups/{groupId}/organization-memberships/{omId}": "organizationMembership",
+    "/organizations/{id}/connected_accounts/{slug}": "connectedAccount",
+    "/organizations/{id}/it_contacts/{contact_id}": "contact",
+    "/platform/teams/{team_id}": "team",
+    "/protected_resources/{id}": "protectedResource",
+    "/protected_resources/{id}/agent_blueprints/{agent_blueprint_id}": "agentBlueprint",
+    "/protected_resources/{id}/indicators/{indicator_id}": "indicator",
+    "/protected_resources/{id}/permissions/{permission_slug}": "permission",
+    "/radar/attempts/{id}": "attempt",
+    "/radar/detections/{id}": "detection",
+    "/radar/lists/{type}/{action}": "list",
+    "/sso/jwks/{clientId}": "jwks",
+    "/user_management/authkit_oauth_resources/{id}": "authkitOauthResource",
+    "/user_management/cors_origins/{id}": "corsOrigin",
+    "/user_management/email_verification/{id}": "emailVerification",
+    "/user_management/invitations/by_token/{token}": "token",
+    "/user_management/invitations/{id}": "invitation",
+    "/user_management/logout_uris/{id}": "logoutUri",
+    "/user_management/magic_auth/{id}": "magicAuth",
+    "/user_management/organization_memberships/{id}": "organizationMembership",
+    "/user_management/password_reset/{id}": "passwordReset",
+    "/user_management/radar_challenges/{id}": "radarChallenge",
+    "/user_management/redirect_uris/{id}": "redirectUri",
+    "/user_management/users/external_id/{external_id}": "externalId",
+    "/user_management/users/identities/{provider}/{idp_id}": "identity",
+    "/user_management/users/{id}": "user",
+    "/user_management/users/{id}/authorized_applications/{application_id}": "application",
+    "/user_management/users/{id}/connected_accounts/{slug}": "connectedAccount",
+    "/user_management/waitlist_entries/{id}": "waitlistEntry",
+    "/user_management/waitlists/{id}": "waitlist",
+    "/vault/v1/keys/{id}": "key",
+    "/vault/v1/kv/name/{name}": "name",
+    "/vault/v1/kv/{id}": "kv",
+    "/webhook_endpoints/{id}": "webhookEndpoint",
+    "/organizations/{id}/issuer_trusts/{issuerTrustId}": "issuerTrust"
+  }
+}

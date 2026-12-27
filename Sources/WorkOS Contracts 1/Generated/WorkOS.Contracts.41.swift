@@ -1,0 +1,73 @@
+public import Form
+public import Form_Macros
+public import HTTP
+import HTTP_Router_Form
+public import HTTP_Router_Interface
+public import HTTP_Router_JSON
+import IETF_RFC_9110
+public import Interface
+import JSON
+public import WorkOS_Types
+
+extension WorkOSContracts1.Authorization.Resources {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct RoleAssignments: RoleAssignments.Interface, Sendable {
+        public protocol Interface {
+            func list(resourceId: String, _ query: WorkOSContracts1.Authorization.Resources.RoleAssignments.Request.ListQuery) async throws(WorkOS.Failure) -> WorkOS.UserRoleAssignmentList
+        }
+    }
+}
+
+extension WorkOSContracts1.Authorization.Resources.RoleAssignments: HTTP.Interface {}
+
+extension WorkOSContracts1.Authorization.Resources.RoleAssignments.List: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .get
+        "authorization/resources"
+        \.resourceId
+        "role_assignments"
+        HTTP.Query.form(WorkOSContracts1.Authorization.Resources.RoleAssignments.Request.ListQuery.self)
+    }
+}
+
+extension WorkOSContracts1.Authorization.Resources.RoleAssignments {
+    public enum Request {}
+}
+
+extension WorkOSContracts1.Authorization.Resources.RoleAssignments.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var before: String?
+        public var after: String?
+        public var limit: Int64?
+        public var order: WorkOSContracts1.Authorization.Resources.RoleAssignments.Request.ListQuery.Order?
+        public var roleSlug: String?
+
+        public init(
+            before: String? = nil,
+            after: String? = nil,
+            limit: Int64? = nil,
+            order: WorkOSContracts1.Authorization.Resources.RoleAssignments.Request.ListQuery.Order? = nil,
+            roleSlug: String? = nil
+        ) {
+            self.before = before
+            self.after = after
+            self.limit = limit
+            self.order = order
+            self.roleSlug = roleSlug
+        }
+    }
+}
+
+extension WorkOSContracts1.Authorization.Resources.RoleAssignments.Request.ListQuery.Order {
+    public var description: String { rawValue }
+}
+
+extension WorkOSContracts1.Authorization.Resources.RoleAssignments.Request.ListQuery {
+    public enum Order: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
+        case normal
+        case desc
+        case asc
+    }
+}

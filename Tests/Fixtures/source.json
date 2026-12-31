@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/workos/openapi-spec/main/spec/open-api-spec.yaml",
+    "file": "Tests/Fixtures/openapi.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/workos/openapi-spec/main/LICENSE.txt",
+    "file": "Tests/Fixtures/LICENSE.txt",
+    "unchanged": true
+  }
+]

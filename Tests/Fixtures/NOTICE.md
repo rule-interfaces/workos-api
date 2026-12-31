@@ -1,12 +1,12 @@
 # Notice
 
 `openapi.yaml` in this folder is WorkOS's description of its API, copied from
-https://github.com/workos/openapi-spec at commit `990687a2bd2340f47cc671535b6fe6a0bb5409f0` (committed 23 December
-2026), where it is `spec/open-api-spec.yaml`. It was copied on 27 December 2026; the file was then still the same on
-the repository's newest commit. It is licensed under the MIT License, the text of which is in `LICENSE.txt`,
-unchanged from that commit.
+https://github.com/workos/openapi-spec, where its path on `main` is `spec/open-api-spec.yaml`. The weekly update (`.github/workflows/update.yml`)
+copies it again, by the address in `source.json`, so the file's history says when each copy was made. It is
+licensed under the MIT License, the text of which is in `LICENSE.txt`, unchanged from there; the update stops when that
+text changes.
 
-The file was not changed: it is byte-identical to the one at that commit, apart from its name.
+The file was not changed by us, apart from its name.
 
 ## Corrections
 

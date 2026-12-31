@@ -56,5 +56,22 @@
         func `each environment has its origin`(environment: WorkOS.Environment, origin: Swift.String) {
             #expect(WorkOS.origin(of: environment).description == origin)
         }
+
+        @Test
+        func `the client sends a user's token as bearer to the environment`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
+            let asked = Mutex<[HTTP.Router.Request]>([])
+            let network = HTTP.Client.answered { request in
+                asked.withLock { $0.append(request) }
+                return HTTP.Router.Response(status: .accepted)
+            }
+            let token = WorkOS.Token(rawValue: "token_01")
+            let client = try WorkOS.client(token: token, at: WorkOS.origin(of: .staging), over: network)
+            try await WorkOS.Path(WorkOS.API(over: client)).organization("org_1").delete()
+            let request = try #require(asked.withLock { $0.first })
+
+            #expect(request.target.reference == "https://api.workos-test.com/organizations/org_1")
+            #expect(request.headers[.authorization].map(\.text) == ["Bearer token_01"])
+        }
     }
 #endif

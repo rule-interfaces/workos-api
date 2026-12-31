@@ -84,4 +84,21 @@ extension `WorkOS.API Tests` {
 
         #expect(try WorkOS.Failure.refusal.parse(&response) == failure)
     }
+
+    @Test
+    func `a transport that fails gives unreachable`() async {
+        struct Offline: Swift.Error {}
+        let api = WorkOS.API(sending: { _ async throws(Offline) -> HTTP.Router.Response in throw Offline() })
+
+        await #expect(throws: WorkOS.Failure.unreachable) {
+            _ = try await WorkOS.Path(api).events.list(events: ["dsync.user.created"])
+        }
+    }
+
+    @Test
+    func `a reply that cannot be read gives unreadable`() async {
+        await #expect(throws: WorkOS.Failure.unreadable) {
+            _ = try await Self.answering(.ok, "Bad Gateway").events.list(events: ["dsync.user.created"])
+        }
+    }
 }

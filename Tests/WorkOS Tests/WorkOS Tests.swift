@@ -24,16 +24,14 @@
             }
             let client = try WorkOS.client(key: "sk_test", over: network)
             let reply = try await WorkOS.Path(WorkOS.API(over: client)).auditLogs.events.create(
-                .init(idempotencyKey: "key-1"),
-                .init(
-                    organizationId: "org_1",
-                    event: .init(
-                        action: "user.signed_in",
-                        actor: .init(id: "user_1", type: "user"),
-                        targets: [.init(id: "team_1", type: "team")],
-                        context: .init(location: "203.0.113.1")
-                    )
-                )
+                organizationId: "org_1",
+                event: .init(
+                    action: "user.signed_in",
+                    actor: .init(id: "user_1", type: "user"),
+                    targets: [.init(id: "team_1", type: "team")],
+                    context: .init(location: "203.0.113.1")
+                ),
+                idempotencyKey: "key-1"
             )
 
             #expect(reply.success)

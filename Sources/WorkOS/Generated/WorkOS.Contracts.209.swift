@@ -14,5 +14,6 @@ extension WorkOS.Path {
 }
 
 extension WorkOS.Path.DirectoryUser {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(WorkOS.Failure) -> WorkOS.DirectoryUserWithGroups { try await self.contract.directoryUsers.get(id: self.id) }
 }

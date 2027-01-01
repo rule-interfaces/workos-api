@@ -1,7 +1,6 @@
 public import Coder
 public import Email
 public import WorkOS_Contracts_3
-public import WorkOS_Types
 
 extension WorkOS.Path.UserManagement {
     public struct MagicAuth: Sendable {

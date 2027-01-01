@@ -1,5 +1,4 @@
 public import WorkOS_Contracts_2
-public import WorkOS_Types
 
 extension WorkOS.Path {
     public struct OrganizationDomains: Sendable {

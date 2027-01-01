@@ -98,7 +98,7 @@ extension WorkOS.DataIntegrationVendedCredential {
 }
 
 extension WorkOS.DataIntegrationVendedCredential {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Oauth: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.DataIntegrationVendedCredential.Oauth.Object
         public let authMethod: WorkOS.DataIntegrationVendedCredential.Oauth.AuthMethod
@@ -167,7 +167,7 @@ extension WorkOS.DataIntegrationVendedCredential {
 }
 
 extension WorkOS.DataIntegrationVendedCredential {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ClientCredentials: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.DataIntegrationVendedCredential.ClientCredentials.Object
         public let authMethod: WorkOS.DataIntegrationVendedCredential.ClientCredentials.AuthMethod

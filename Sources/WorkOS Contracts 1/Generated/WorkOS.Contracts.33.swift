@@ -102,7 +102,7 @@ extension WorkOSContracts1.Authorization.Organizations.Roles.Permissions {
 }
 
 extension WorkOSContracts1.Authorization.Organizations.Roles.Permissions.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var slug: String
         public let object: WorkOSContracts1.Authorization.Organizations.Roles.Permissions.Reply.Create.Object
@@ -165,7 +165,7 @@ extension WorkOSContracts1.Authorization.Organizations.Roles.Permissions.Reply {
 }
 
 extension WorkOSContracts1.Authorization.Organizations.Roles.Permissions.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         public var slug: String
         public let object: WorkOSContracts1.Authorization.Organizations.Roles.Permissions.Reply.Replace.Object

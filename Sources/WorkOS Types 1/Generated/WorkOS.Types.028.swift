@@ -125,7 +125,7 @@ extension WorkOS.UserRoleAssignment {
 }
 
 extension WorkOS.UserRoleAssignment {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Source: Hashable, Sendable, JSON.Coded {
         public var type: WorkOS.UserRoleAssignment.Source.TypeValue
         public var groupRoleAssignmentId: String?

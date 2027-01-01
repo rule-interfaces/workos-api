@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3986
 public import WorkOS_Contracts_2
-public import WorkOS_Types
 public import WorkOS_Types_1
 
 extension WorkOS.Path {
@@ -21,10 +20,19 @@ extension WorkOS.Path.DataIntegration {
     }
 
     public func update(
-        _ query: WorkOSContracts2.DataIntegrations.Request.UpdateQuery,
-        _ request: WorkOSContracts2.DataIntegrations.Request.Update
+        organizationId: String? = nil,
+        description: String? = nil,
+        enabled: Bool? = nil,
+        scopes: [String]? = nil,
+        credentials: WorkOS.DataIntegrationCredentialsInput? = nil,
+        apiKey: WorkOS.ApiKeyInstallation? = nil,
+        customProvider: WorkOS.UpdateCustomProviderDefinition? = nil
     ) async throws(WorkOS.Failure) -> WorkOS.DataIntegration {
-        try await self.contract.dataIntegrations.update(slug: self.slug, query, request)
+        try await self.contract.dataIntegrations.update(
+            slug: self.slug,
+            WorkOSContracts2.DataIntegrations.Request.UpdateQuery(organizationId: organizationId),
+            WorkOSContracts2.DataIntegrations.Request.Update(description: description, enabled: enabled, scopes: scopes, credentials: credentials, apiKey: apiKey, customProvider: customProvider)
+        )
     }
 
     public func delete(organizationId: String? = nil) async throws(WorkOS.Failure) {

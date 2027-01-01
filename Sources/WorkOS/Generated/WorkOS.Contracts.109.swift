@@ -1,7 +1,6 @@
 public import HTTP
 public import HTTP_Router_Reply
 public import WorkOS_Contracts_2
-public import WorkOS_Types
 
 extension WorkOS.Path.Sso {
     public struct Token: Sendable {

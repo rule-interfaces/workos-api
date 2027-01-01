@@ -761,6 +761,7 @@ extension WorkOS.DataIntegrationsListResponse {
         public var authMethods: [WorkOS.DataIntegrationsListResponse.Data.AuthMethods]?
         public var connectedAccount: WorkOS.DataIntegrationsListResponse.Data.ConnectedAccount?
 
+        @inline(never)
         public init(
             id: String,
             name: String,

@@ -112,7 +112,7 @@ extension WorkOSContracts1.Authorization.Organizations.Resources {
 }
 
 extension WorkOSContracts1.Authorization.Organizations.Resources.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public let object: WorkOSContracts1.Authorization.Organizations.Resources.Reply.Update.Object
         public var name: String

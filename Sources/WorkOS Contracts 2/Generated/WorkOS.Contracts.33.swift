@@ -39,25 +39,25 @@ extension WorkOSContracts2.Portal.GenerateLink.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var organization: String
+        public var intent: WorkOSContracts2.Portal.GenerateLink.Request.Create.Intent
         public var returnUrl: String?
         public var successUrl: String?
         public var externalUserId: String?
-        public var intent: WorkOSContracts2.Portal.GenerateLink.Request.Create.Intent?
         public var itContactEmails: [Coder::Coder.Text<Email::Email.Address>]?
 
         public init(
             organization: String,
+            intent: WorkOSContracts2.Portal.GenerateLink.Request.Create.Intent,
             returnUrl: String? = nil,
             successUrl: String? = nil,
             externalUserId: String? = nil,
-            intent: WorkOSContracts2.Portal.GenerateLink.Request.Create.Intent? = nil,
             itContactEmails: [Coder::Coder.Text<Email::Email.Address>]? = nil
         ) {
             self.organization = organization
+            self.intent = intent
             self.returnUrl = returnUrl
             self.successUrl = successUrl
             self.externalUserId = externalUserId
-            self.intent = intent
             self.itContactEmails = itContactEmails
         }
     }

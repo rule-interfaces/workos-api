@@ -49,7 +49,7 @@ extension WorkOSContracts1.Connect.Applications.ClientSecrets {
 }
 
 extension WorkOSContracts1.Connect.Applications.ClientSecrets.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct List: Hashable, Sendable, JSON.Coded {
         public let object: WorkOSContracts1.Connect.Applications.ClientSecrets.Reply.List.Object
         public var id: String

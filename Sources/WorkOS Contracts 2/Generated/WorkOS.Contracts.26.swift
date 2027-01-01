@@ -109,7 +109,7 @@ extension WorkOSContracts2.Organizations.ConnectedAccounts.Request {
 }
 
 extension WorkOSContracts2.Organizations.ConnectedAccounts.Request {
-    public struct UpdateIdSlugHeaders2: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateIdSlugHeaders2: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

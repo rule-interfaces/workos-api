@@ -5,7 +5,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension WorkOS {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Flag: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Flag.Object
         public var id: String
@@ -83,7 +83,7 @@ extension WorkOS.Flag {
 }
 
 extension WorkOS.Flag {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?

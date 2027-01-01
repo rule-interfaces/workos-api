@@ -109,7 +109,7 @@ extension WorkOSContracts3.UserManagement.Authorize {
 }
 
 extension WorkOSContracts3.UserManagement.Authorize.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var location: Coder::Coder.Text<IETF.RFC.`3986`.URI>?
 
         public init(location: Coder::Coder.Text<IETF.RFC.`3986`.URI>? = nil) {

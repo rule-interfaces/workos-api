@@ -192,7 +192,7 @@ extension WorkOSContracts1.Authorization.Resources {
 }
 
 extension WorkOSContracts1.Authorization.Resources.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public let object: WorkOSContracts1.Authorization.Resources.Reply.Create.Object
         public var name: String
@@ -255,7 +255,7 @@ extension WorkOSContracts1.Authorization.Resources.Reply {
 }
 
 extension WorkOSContracts1.Authorization.Resources.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public let object: WorkOSContracts1.Authorization.Resources.Reply.Update.Object
         public var name: String

@@ -38,7 +38,7 @@ extension WorkOS.DataIntegrationAccessTokenResponse.AccessToken {
 }
 
 extension WorkOS.DataIntegrationAccessTokenResponse.AccessToken {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AccessTokenValue: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.DataIntegrationAccessTokenResponse.AccessToken.AccessTokenValue.Object
         public var accessToken: String

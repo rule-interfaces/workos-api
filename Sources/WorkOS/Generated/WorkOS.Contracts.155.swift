@@ -1,5 +1,4 @@
 public import WorkOS_Contracts_3
-public import WorkOS_Types
 
 extension WorkOS.Path.UserManagement.User.EmailChange {
     public struct Confirm: Sendable {

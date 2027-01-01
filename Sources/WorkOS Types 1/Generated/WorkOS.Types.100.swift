@@ -33,7 +33,7 @@ extension WorkOS.ProtectedResourceList {
 }
 
 extension WorkOS.ProtectedResourceList {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ListMetadata: Hashable, Sendable, JSON.Coded {
         public var before: String?
         public var after: String?

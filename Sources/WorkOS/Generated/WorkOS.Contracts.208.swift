@@ -14,5 +14,6 @@ extension WorkOS.Path {
 }
 
 extension WorkOS.Path.DirectoryGroup {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func get() async throws(WorkOS.Failure) -> WorkOS.DirectoryGroup { try await self.contract.directoryGroups.get(id: self.id) }
 }

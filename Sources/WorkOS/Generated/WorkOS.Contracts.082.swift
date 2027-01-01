@@ -1,5 +1,4 @@
 public import WorkOS_Contracts_2
-public import WorkOS_Types
 public import WorkOS_Types_1
 
 extension WorkOS.Path {
@@ -13,6 +12,7 @@ extension WorkOS.Path {
 }
 
 extension WorkOS.Path.DirectoryUsers {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list(
         before: String? = nil,
         after: String? = nil,

@@ -5176,10 +5176,13 @@
     },
     "WorkOS.RadarDetectionBotDetectionDetails.DecidedBy": {
       "anomalous_ip": "anomalousIp",
+      "automated_browser": "automatedBrowser",
       "automated_client": "automatedClient",
       "excessive_domain_sign_ups": "excessiveDomainSignUps",
       "missing_device_fingerprint": "missingDeviceFingerprint",
       "risky_ip": "riskyIp",
+      "signals_forged": "signalsForged",
+      "signals_missing": "signalsMissing",
       "suspicious_browser_signals": "suspiciousBrowserSignals",
       "suspicious_email_pattern": "suspiciousEmailPattern",
       "workos_risk_model": "workosRiskModel"
@@ -5202,10 +5205,13 @@
     },
     "WorkOS.RadarDetectionBotDetectionSignal.Signal": {
       "anomalous_ip": "anomalousIp",
+      "automated_browser": "automatedBrowser",
       "automated_client": "automatedClient",
       "excessive_domain_sign_ups": "excessiveDomainSignUps",
       "missing_device_fingerprint": "missingDeviceFingerprint",
       "risky_ip": "riskyIp",
+      "signals_forged": "signalsForged",
+      "signals_missing": "signalsMissing",
       "suspicious_browser_signals": "suspiciousBrowserSignals",
       "suspicious_email_pattern": "suspiciousEmailPattern",
       "workos_risk_model": "workosRiskModel"

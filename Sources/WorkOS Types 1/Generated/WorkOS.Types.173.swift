@@ -40,6 +40,9 @@ extension WorkOS.RadarDetectionBotDetectionDetails.DecidedBy {
             case "anomalous_ip": .anomalousIp
             case "excessive_domain_sign_ups": .excessiveDomainSignUps
             case "suspicious_browser_signals": .suspiciousBrowserSignals
+            case "signals_missing": .signalsMissing
+            case "signals_forged": .signalsForged
+            case "automated_browser": .automatedBrowser
             case "missing_device_fingerprint": .missingDeviceFingerprint
             case "suspicious_email_pattern": .suspiciousEmailPattern
             case "automated_client": .automatedClient
@@ -56,6 +59,9 @@ extension WorkOS.RadarDetectionBotDetectionDetails.DecidedBy {
         case .anomalousIp: "anomalous_ip"
         case .excessiveDomainSignUps: "excessive_domain_sign_ups"
         case .suspiciousBrowserSignals: "suspicious_browser_signals"
+        case .signalsMissing: "signals_missing"
+        case .signalsForged: "signals_forged"
+        case .automatedBrowser: "automated_browser"
         case .missingDeviceFingerprint: "missing_device_fingerprint"
         case .suspiciousEmailPattern: "suspicious_email_pattern"
         case .automatedClient: "automated_client"
@@ -150,6 +156,9 @@ extension WorkOS.RadarDetectionBotDetectionDetails {
         case anomalousIp
         case excessiveDomainSignUps
         case suspiciousBrowserSignals
+        case signalsMissing
+        case signalsForged
+        case automatedBrowser
         case missingDeviceFingerprint
         case suspiciousEmailPattern
         case automatedClient

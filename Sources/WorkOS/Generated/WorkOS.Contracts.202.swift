@@ -1,4 +1,4 @@
-public import WorkOS_Contracts_2
+import WorkOS_Contracts_2
 public import WorkOS_Types
 public import WorkOS_Types_1
 
@@ -19,10 +19,26 @@ extension WorkOS.Path.DataIntegration.Organization {
     }
 
     public func update(
-        _ query: WorkOSContracts2.DataIntegrations.Organization.Request.UpdateQuery,
-        _ request: WorkOSContracts2.DataIntegrations.Organization.Request.Update
+        organizationId: String? = nil,
+        description: String? = nil,
+        enabled: Bool? = nil,
+        scopes: [String]? = nil,
+        credentials: WorkOS.DataIntegrationCredentialsInput? = nil,
+        apiKey: WorkOS.ApiKeyInstallation? = nil,
+        customProvider: WorkOS.UpdateCustomProviderDefinition? = nil
     ) async throws(WorkOS.Failure) -> WorkOS.DataIntegration {
-        try await self.contract.dataIntegrations.organization.update(slug: self.slug, query, request)
+        try await self.contract.dataIntegrations.organization.update(
+            slug: self.slug,
+            WorkOSContracts2.DataIntegrations.Organization.Request.UpdateQuery(organizationId: organizationId),
+            WorkOSContracts2.DataIntegrations.Organization.Request.Update(
+                description: description,
+                enabled: enabled,
+                scopes: scopes,
+                credentials: credentials,
+                apiKey: apiKey,
+                customProvider: customProvider
+            )
+        )
     }
 
     public func delete(organizationId: String? = nil) async throws(WorkOS.Failure) {

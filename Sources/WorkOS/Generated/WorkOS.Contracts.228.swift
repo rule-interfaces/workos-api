@@ -1,5 +1,4 @@
 public import WorkOS_Contracts_2
-public import WorkOS_Types
 public import WorkOS_Types_1
 
 extension WorkOS.Path.Organization {
@@ -16,9 +15,18 @@ extension WorkOS.Path.Organization {
 
 extension WorkOS.Path.Organization.DataIntegrationConfiguration {
     public func replace(
-        _ query: WorkOSContracts2.Organizations.DataIntegrationConfigurations.Request.ReplaceQuery,
-        _ request: WorkOSContracts2.Organizations.DataIntegrationConfigurations.Request.Replace
+        ownership: WorkOSContracts2.Organizations.DataIntegrationConfigurations.Request.ReplaceQuery.Ownership? = nil,
+        enabled: Bool? = nil,
+        scopes: [String]? = nil,
+        clientId: String? = nil,
+        clientSecret: String? = nil,
+        config: [String: String]? = nil
     ) async throws(WorkOS.Failure) -> WorkOS.DataIntegrationConfigurationResponse {
-        try await self.contract.organizations.dataIntegrationConfigurations.replace(id: self.id, slug: self.slug, query, request)
+        try await self.contract.organizations.dataIntegrationConfigurations.replace(
+            id: self.id,
+            slug: self.slug,
+            WorkOSContracts2.Organizations.DataIntegrationConfigurations.Request.ReplaceQuery(ownership: ownership),
+            WorkOSContracts2.Organizations.DataIntegrationConfigurations.Request.Replace(enabled: enabled, scopes: scopes, clientId: clientId, clientSecret: clientSecret, config: config)
+        )
     }
 }

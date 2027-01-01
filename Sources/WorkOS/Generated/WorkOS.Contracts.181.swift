@@ -1,7 +1,6 @@
 public import Coder
 public import IETF_RFC_3339
 public import WorkOS_Contracts_3
-public import WorkOS_Types
 public import WorkOS_Types_1
 
 extension WorkOS.Path.Vault.V1 {

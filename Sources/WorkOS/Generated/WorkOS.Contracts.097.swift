@@ -1,7 +1,6 @@
 public import Coder
 public import Email
 public import WorkOS_Contracts_2
-public import WorkOS_Types
 public import WorkOS_Types_1
 
 extension WorkOS.Path.Radar {

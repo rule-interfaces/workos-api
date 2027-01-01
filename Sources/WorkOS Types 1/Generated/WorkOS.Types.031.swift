@@ -5,7 +5,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension WorkOS {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Role: Hashable, Sendable, JSON.Coded {
         public var slug: String
         public let object: WorkOS.Role.Object

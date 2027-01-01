@@ -1,5 +1,4 @@
 public import WorkOS_Contracts_2
-public import WorkOS_Types
 public import WorkOS_Types_1
 
 extension WorkOS.Path.DataIntegration {
@@ -15,10 +14,30 @@ extension WorkOS.Path.DataIntegration {
 
 extension WorkOS.Path.DataIntegration.ClientCredentials {
     public func create(
-        _ headers: WorkOSContracts2.DataIntegrations.ClientCredentials.Request.CreateHeaders,
-        _ request: WorkOSContracts2.DataIntegrations.ClientCredentials.Request.Create
+        userId: String,
+        clientId: String,
+        clientSecret: String,
+        accountDisplayName: String? = nil,
+        accountIdentifier: String? = nil,
+        organizationId: String? = nil,
+        connectionOwner: WorkOSContracts2.DataIntegrations.ClientCredentials.Request.Create.ConnectionOwner? = nil,
+        config: [String: String]? = nil,
+        idempotencyKey: String? = nil
     ) async throws(WorkOS.Failure) -> WorkOS.ConnectedAccount {
-        try await self.contract.dataIntegrations.clientCredentials.create(slug: self.slug, headers, request)
+        try await self.contract.dataIntegrations.clientCredentials.create(
+            slug: self.slug,
+            WorkOSContracts2.DataIntegrations.ClientCredentials.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            WorkOSContracts2.DataIntegrations.ClientCredentials.Request.Create(
+                userId: userId,
+                clientId: clientId,
+                clientSecret: clientSecret,
+                accountDisplayName: accountDisplayName,
+                accountIdentifier: accountIdentifier,
+                organizationId: organizationId,
+                connectionOwner: connectionOwner,
+                config: config
+            )
+        )
     }
 
     public func replace(

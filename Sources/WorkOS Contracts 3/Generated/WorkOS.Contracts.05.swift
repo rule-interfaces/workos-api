@@ -115,7 +115,7 @@ extension WorkOSContracts3.UserManagement.CorsOrigins.Request.ListQuery {
 }
 
 extension WorkOSContracts3.UserManagement.CorsOrigins.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ListMetadata: Hashable, Sendable, JSON.Coded {
         public var before: String?
         public var after: String?

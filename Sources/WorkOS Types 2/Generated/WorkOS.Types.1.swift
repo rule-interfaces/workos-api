@@ -207,7 +207,7 @@ extension WorkOS.Event.ActionAuthenticationDenied {
 }
 
 extension WorkOS.Event.ActionAuthenticationDenied {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public var actionEndpointId: String
         public var actionExecutionId: String
@@ -296,7 +296,7 @@ extension WorkOS.Event.ActionUserRegistrationDenied {
 }
 
 extension WorkOS.Event.ActionUserRegistrationDenied {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public var actionEndpointId: String
         public var actionExecutionId: String
@@ -1251,7 +1251,7 @@ extension WorkOS.Event.AgentInstanceCreated {
 }
 
 extension WorkOS.Event.AgentInstanceCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.AgentInstanceCreated.Data.Object
         public var id: String
@@ -1366,7 +1366,7 @@ extension WorkOS.Event.AgentInstanceDeleted {
 }
 
 extension WorkOS.Event.AgentInstanceDeleted {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.AgentInstanceDeleted.Data.Object
         public var id: String
@@ -1449,7 +1449,7 @@ extension WorkOS.Event.AgentInstanceSessionCreated {
 }
 
 extension WorkOS.Event.AgentInstanceSessionCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.AgentInstanceSessionCreated.Data.Object
         public var id: String
@@ -1528,7 +1528,7 @@ extension WorkOS.Event.AgentInstanceSessionRevoked {
 }
 
 extension WorkOS.Event.AgentInstanceSessionRevoked {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.AgentInstanceSessionRevoked.Data.Object
         public var id: String
@@ -1663,8 +1663,12 @@ extension WorkOS.Event.AgentRegistrationClaimCompleted.Data.ClaimedBy.Organizati
     public static var coder: WorkOS.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if true { return .any(try String.coder.parse(json: json)) }
+                if json.isString {
+                    do throws(JSON.Error) {
+                        return .text(try String.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isString { return .any(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -1805,8 +1809,12 @@ extension WorkOS.Event.AgentRegistrationCreated.Data.AgentIdentity.UserlandUserI
     public static var coder: WorkOS.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if true { return .any(try String.coder.parse(json: json)) }
+                if json.isString {
+                    do throws(JSON.Error) {
+                        return .text(try String.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isString { return .any(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -2060,8 +2068,12 @@ extension WorkOS.Event.AgentRegistrationCredentialIssued.Data.Detail.AccessToken
     public static var coder: WorkOS.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if true { return .any(try String.coder.parse(json: json)) }
+                if json.isString {
+                    do throws(JSON.Error) {
+                        return .text(try String.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isString { return .any(try String.coder.parse(json: json)) }
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
@@ -2490,7 +2502,7 @@ extension WorkOS.Event.ApiKeyCreated {
 }
 
 extension WorkOS.Event.ApiKeyCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.ApiKeyCreated.Data.Object
         public var id: String
@@ -2669,7 +2681,7 @@ extension WorkOS.Event.ApiKeyRevoked {
 }
 
 extension WorkOS.Event.ApiKeyRevoked {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.ApiKeyRevoked.Data.Object
         public var id: String
@@ -2836,7 +2848,7 @@ extension WorkOS.Event.ApiKeyUpdated.Data {
 }
 
 extension WorkOS.Event.ApiKeyUpdated.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct PreviousAttributes: Hashable, Sendable, JSON.Coded {
         public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
 
@@ -2859,7 +2871,7 @@ extension WorkOS.Event.ApiKeyUpdated {
 }
 
 extension WorkOS.Event.ApiKeyUpdated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.ApiKeyUpdated.Data.Object
         public var id: String
@@ -2947,7 +2959,7 @@ extension WorkOS.Event.ApplicationClientAccessDenied {
 }
 
 extension WorkOS.Event.ApplicationClientAccessDenied {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public var clientId: String
         public var clientName: String
@@ -3155,7 +3167,7 @@ extension WorkOS.Event.ApplicationGrantCreated.Data {
 }
 
 extension WorkOS.Event.ApplicationGrantCreated.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ApplicationActor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var kind: WorkOS.Event.ApplicationGrantCreated.Data.ApplicationActor.Kind
@@ -3261,7 +3273,7 @@ extension WorkOS.Event.ApplicationGrantCreated {
 }
 
 extension WorkOS.Event.ApplicationGrantCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.ApplicationGrantCreated.Data.Object
         public var id: String
@@ -3416,7 +3428,7 @@ extension WorkOS.Event.ApplicationGrantDownscoped {
 }
 
 extension WorkOS.Event.ApplicationGrantDownscoped {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.ApplicationGrantDownscoped.Data.Object
         public var id: String
@@ -3556,7 +3568,7 @@ extension WorkOS.Event.ApplicationGrantRevoked {
 }
 
 extension WorkOS.Event.ApplicationGrantRevoked {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.ApplicationGrantRevoked.Data.Object
         public var id: String
@@ -3703,7 +3715,7 @@ extension WorkOS.Event.ApplicationTokenExchangeSucceeded {
 }
 
 extension WorkOS.Event.ApplicationTokenExchangeSucceeded {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public var grantType: String
         public var clientId: String
@@ -3783,7 +3795,7 @@ extension WorkOS.Event.AuthenticationEmailVerificationFailed {
 }
 
 extension WorkOS.Event.AuthenticationEmailVerificationFailed {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationEmailVerificationFailed.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationEmailVerificationFailed.Data.Status
@@ -3864,7 +3876,7 @@ extension WorkOS.Event.AuthenticationEmailVerificationSucceeded {
 }
 
 extension WorkOS.Event.AuthenticationEmailVerificationSucceeded {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationEmailVerificationSucceeded.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationEmailVerificationSucceeded.Data.Status
@@ -4016,7 +4028,7 @@ extension WorkOS.Event.AuthenticationMagicAuthFailed {
 }
 
 extension WorkOS.Event.AuthenticationMagicAuthFailed {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationMagicAuthFailed.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationMagicAuthFailed.Data.Status
@@ -4097,7 +4109,7 @@ extension WorkOS.Event.AuthenticationMagicAuthSucceeded {
 }
 
 extension WorkOS.Event.AuthenticationMagicAuthSucceeded {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationMagicAuthSucceeded.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationMagicAuthSucceeded.Data.Status
@@ -4189,7 +4201,7 @@ extension WorkOS.Event.AuthenticationMfaFailed {
 }
 
 extension WorkOS.Event.AuthenticationMfaFailed {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationMfaFailed.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationMfaFailed.Data.Status
@@ -4270,7 +4282,7 @@ extension WorkOS.Event.AuthenticationMfaSucceeded {
 }
 
 extension WorkOS.Event.AuthenticationMfaSucceeded {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationMfaSucceeded.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationMfaSucceeded.Data.Status
@@ -4550,7 +4562,7 @@ extension WorkOS.Event.AuthenticationPasskeyFailed {
 }
 
 extension WorkOS.Event.AuthenticationPasskeyFailed {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationPasskeyFailed.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationPasskeyFailed.Data.Status
@@ -4631,7 +4643,7 @@ extension WorkOS.Event.AuthenticationPasskeySucceeded {
 }
 
 extension WorkOS.Event.AuthenticationPasskeySucceeded {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationPasskeySucceeded.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationPasskeySucceeded.Data.Status
@@ -4723,7 +4735,7 @@ extension WorkOS.Event.AuthenticationPasswordFailed {
 }
 
 extension WorkOS.Event.AuthenticationPasswordFailed {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationPasswordFailed.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationPasswordFailed.Data.Status
@@ -4804,7 +4816,7 @@ extension WorkOS.Event.AuthenticationPasswordSucceeded {
 }
 
 extension WorkOS.Event.AuthenticationPasswordSucceeded {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationPasswordSucceeded.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationPasswordSucceeded.Data.Status
@@ -4967,7 +4979,7 @@ extension WorkOS.Event.AuthenticationReauthenticationSucceeded {
 }
 
 extension WorkOS.Event.AuthenticationReauthenticationSucceeded {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationReauthenticationSucceeded.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationReauthenticationSucceeded.Data.Status
@@ -5032,7 +5044,7 @@ extension WorkOS.Event.AuthenticationSsoFailed.Data {
 }
 
 extension WorkOS.Event.AuthenticationSsoFailed.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Sso: Hashable, Sendable, JSON.Coded {
         public var organizationId: String?
         public var connectionId: String?
@@ -5074,7 +5086,7 @@ extension WorkOS.Event.AuthenticationSsoFailed {
 }
 
 extension WorkOS.Event.AuthenticationSsoFailed {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationSsoFailed.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationSsoFailed.Data.Status
@@ -5154,7 +5166,7 @@ extension WorkOS.Event.AuthenticationSsoStarted.Data {
 }
 
 extension WorkOS.Event.AuthenticationSsoStarted.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Sso: Hashable, Sendable, JSON.Coded {
         public var organizationId: String?
         public var connectionId: String?
@@ -5181,7 +5193,7 @@ extension WorkOS.Event.AuthenticationSsoStarted {
 }
 
 extension WorkOS.Event.AuthenticationSsoStarted {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationSsoStarted.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationSsoStarted.Data.Status
@@ -5250,7 +5262,7 @@ extension WorkOS.Event.AuthenticationSsoSucceeded.Data {
 }
 
 extension WorkOS.Event.AuthenticationSsoSucceeded.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Sso: Hashable, Sendable, JSON.Coded {
         public var organizationId: String?
         public var connectionId: String?
@@ -5277,7 +5289,7 @@ extension WorkOS.Event.AuthenticationSsoSucceeded {
 }
 
 extension WorkOS.Event.AuthenticationSsoSucceeded {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationSsoSucceeded.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationSsoSucceeded.Data.Status
@@ -5346,7 +5358,7 @@ extension WorkOS.Event.AuthenticationSsoTimedOut.Data {
 }
 
 extension WorkOS.Event.AuthenticationSsoTimedOut.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Sso: Hashable, Sendable, JSON.Coded {
         public var organizationId: String?
         public var connectionId: String?
@@ -5388,7 +5400,7 @@ extension WorkOS.Event.AuthenticationSsoTimedOut {
 }
 
 extension WorkOS.Event.AuthenticationSsoTimedOut {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let type: WorkOS.Event.AuthenticationSsoTimedOut.Data.TypeValue
         public let status: WorkOS.Event.AuthenticationSsoTimedOut.Data.Status
@@ -8022,7 +8034,7 @@ extension WorkOS.Event.FeatureFlagsFlagCreated.Data {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagCreated.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -8072,7 +8084,7 @@ extension WorkOS.Event.FeatureFlagsFlagCreated.Context.Actor {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagCreated.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FeatureFlagsFlagCreated.Context.Actor.Source
@@ -8099,7 +8111,7 @@ extension WorkOS.Event.FeatureFlagsFlagCreated {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.FeatureFlagsFlagCreated.Data.Object
         public var id: String
@@ -8203,7 +8215,7 @@ extension WorkOS.Event.FeatureFlagsFlagDeleted.Data {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagDeleted.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -8253,7 +8265,7 @@ extension WorkOS.Event.FeatureFlagsFlagDeleted.Context.Actor {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagDeleted.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FeatureFlagsFlagDeleted.Context.Actor.Source
@@ -8280,7 +8292,7 @@ extension WorkOS.Event.FeatureFlagsFlagDeleted {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagDeleted {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.FeatureFlagsFlagDeleted.Data.Object
         public var id: String
@@ -8409,7 +8421,7 @@ extension WorkOS.Event.FeatureFlagsFlagRuleCreated.Context.Actor {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagRuleCreated.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FeatureFlagsFlagRuleCreated.Context.Actor.Source
@@ -8492,7 +8504,7 @@ extension WorkOS.Event.FeatureFlagsFlagRuleDeleted.Context.Actor {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagRuleDeleted.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FeatureFlagsFlagRuleDeleted.Context.Actor.Source
@@ -8586,7 +8598,7 @@ extension WorkOS.Event.FeatureFlagsFlagRuleUpdated.Context.PreviousAttributes {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagRuleUpdated.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FeatureFlagsFlagRuleUpdated.Context.Actor.Source
@@ -8661,7 +8673,7 @@ extension WorkOS.Event.FeatureFlagsFlagUpdated.Data {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagUpdated.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -8711,7 +8723,7 @@ extension WorkOS.Event.FeatureFlagsFlagUpdated.Context.Actor {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagUpdated.Context.PreviousAttributes.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -8754,7 +8766,7 @@ extension WorkOS.Event.FeatureFlagsFlagUpdated.Context.PreviousAttributes {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagUpdated.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FeatureFlagsFlagUpdated.Context.Actor.Source
@@ -8792,7 +8804,7 @@ extension WorkOS.Event.FeatureFlagsFlagUpdated {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagUpdated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.FeatureFlagsFlagUpdated.Data.Object
         public var id: String
@@ -8898,7 +8910,7 @@ extension WorkOS.Event.FlagCreated.Data {
 }
 
 extension WorkOS.Event.FlagCreated.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -8948,7 +8960,7 @@ extension WorkOS.Event.FlagCreated.Context.Actor {
 }
 
 extension WorkOS.Event.FlagCreated.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FlagCreated.Context.Actor.Source
@@ -8975,7 +8987,7 @@ extension WorkOS.Event.FlagCreated {
 }
 
 extension WorkOS.Event.FlagCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.FlagCreated.Data.Object
         public var id: String
@@ -9079,7 +9091,7 @@ extension WorkOS.Event.FlagDeleted.Data {
 }
 
 extension WorkOS.Event.FlagDeleted.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -9129,7 +9141,7 @@ extension WorkOS.Event.FlagDeleted.Context.Actor {
 }
 
 extension WorkOS.Event.FlagDeleted.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FlagDeleted.Context.Actor.Source
@@ -9156,7 +9168,7 @@ extension WorkOS.Event.FlagDeleted {
 }
 
 extension WorkOS.Event.FlagDeleted {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.FlagDeleted.Data.Object
         public var id: String
@@ -9260,7 +9272,7 @@ extension WorkOS.Event.FlagRuleUpdated.Data {
 }
 
 extension WorkOS.Event.FlagRuleUpdated.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -9462,7 +9474,7 @@ extension WorkOS.Event.FlagRuleUpdated.Context.PreviousAttributes {
 }
 
 extension WorkOS.Event.FlagRuleUpdated.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FlagRuleUpdated.Context.Actor.Source
@@ -9524,7 +9536,7 @@ extension WorkOS.Event.FlagRuleUpdated {
 }
 
 extension WorkOS.Event.FlagRuleUpdated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.FlagRuleUpdated.Data.Object
         public var id: String
@@ -9665,7 +9677,7 @@ extension WorkOS.Event.FeatureFlagsFlagTargetCreated.Context.Actor {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagTargetCreated.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FeatureFlagsFlagTargetCreated.Context.Actor.Source
@@ -9748,7 +9760,7 @@ extension WorkOS.Event.FeatureFlagsFlagTargetDeleted.Context.Actor {
 }
 
 extension WorkOS.Event.FeatureFlagsFlagTargetDeleted.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FeatureFlagsFlagTargetDeleted.Context.Actor.Source
@@ -9806,7 +9818,7 @@ extension WorkOS.Event.FlagUpdated.Data {
 }
 
 extension WorkOS.Event.FlagUpdated.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -9856,7 +9868,7 @@ extension WorkOS.Event.FlagUpdated.Context.Actor {
 }
 
 extension WorkOS.Event.FlagUpdated.Context.PreviousAttributes.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?
@@ -9899,7 +9911,7 @@ extension WorkOS.Event.FlagUpdated.Context.PreviousAttributes {
 }
 
 extension WorkOS.Event.FlagUpdated.Context {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Actor: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var source: WorkOS.Event.FlagUpdated.Context.Actor.Source
@@ -9937,7 +9949,7 @@ extension WorkOS.Event.FlagUpdated {
 }
 
 extension WorkOS.Event.FlagUpdated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.FlagUpdated.Data.Object
         public var id: String
@@ -10216,7 +10228,7 @@ extension WorkOS.Event.InvitationAccepted {
 }
 
 extension WorkOS.Event.InvitationAccepted {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.InvitationAccepted.Data.Object
         public var id: String
@@ -10359,7 +10371,7 @@ extension WorkOS.Event.InvitationCreated {
 }
 
 extension WorkOS.Event.InvitationCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.InvitationCreated.Data.Object
         public var id: String
@@ -10502,7 +10514,7 @@ extension WorkOS.Event.InvitationResent {
 }
 
 extension WorkOS.Event.InvitationResent {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.InvitationResent.Data.Object
         public var id: String
@@ -10645,7 +10657,7 @@ extension WorkOS.Event.InvitationRevoked {
 }
 
 extension WorkOS.Event.InvitationRevoked {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.InvitationRevoked.Data.Object
         public var id: String
@@ -12579,7 +12591,7 @@ extension WorkOS.Event.OrganizationRoleCreated {
 }
 
 extension WorkOS.Event.OrganizationRoleCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.OrganizationRoleCreated.Data.Object
         public var organizationId: String
@@ -12667,7 +12679,7 @@ extension WorkOS.Event.OrganizationRoleDeleted {
 }
 
 extension WorkOS.Event.OrganizationRoleDeleted {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.OrganizationRoleDeleted.Data.Object
         public var organizationId: String
@@ -12755,7 +12767,7 @@ extension WorkOS.Event.OrganizationRoleUpdated {
 }
 
 extension WorkOS.Event.OrganizationRoleUpdated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.OrganizationRoleUpdated.Data.Object
         public var organizationId: String
@@ -13205,7 +13217,7 @@ extension WorkOS.Event.PermissionCreated {
 }
 
 extension WorkOS.Event.PermissionCreated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.PermissionCreated.Data.Object
         public var id: String
@@ -13293,7 +13305,7 @@ extension WorkOS.Event.PermissionDeleted {
 }
 
 extension WorkOS.Event.PermissionDeleted {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.PermissionDeleted.Data.Object
         public var id: String
@@ -13381,7 +13393,7 @@ extension WorkOS.Event.PermissionUpdated {
 }
 
 extension WorkOS.Event.PermissionUpdated {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Data: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.Event.PermissionUpdated.Data.Object
         public var id: String
@@ -14608,7 +14620,7 @@ extension WorkOS.Event.SessionCreated.Data {
 }
 
 extension WorkOS.Event.SessionCreated.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Impersonator: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var reason: String?
@@ -14814,7 +14826,7 @@ extension WorkOS.Event.SessionRevoked.Data {
 }
 
 extension WorkOS.Event.SessionRevoked.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Impersonator: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var reason: String?
@@ -16371,164 +16383,169 @@ extension WorkOS.Event {
                 return .other(json)
             },
             write: { (value: Self) throws(JSON.Error) in
+                if case .other(let value) = value { return value }
                 switch value {
-                case .actionAuthenticationDenied(let value): try WorkOS.Event.ActionAuthenticationDenied.coder.json(value)
-                case .actionUserRegistrationDenied(let value): try WorkOS.Event.ActionUserRegistrationDenied.coder.json(value)
-                case .agentBlueprintCreated(let value): try WorkOS.Event.AgentBlueprintCreated.coder.json(value)
-                case .agentBlueprintDeleted(let value): try WorkOS.Event.AgentBlueprintDeleted.coder.json(value)
-                case .agentBlueprintUpdated(let value): try WorkOS.Event.AgentBlueprintUpdated.coder.json(value)
-                case .agentIdentityDeleted(let value): try WorkOS.Event.AgentIdentityDeleted.coder.json(value)
-                case .agentIdentityMerged(let value): try WorkOS.Event.AgentIdentityMerged.coder.json(value)
-                case .agentInstanceCreated(let value): try WorkOS.Event.AgentInstanceCreated.coder.json(value)
-                case .agentInstanceDeleted(let value): try WorkOS.Event.AgentInstanceDeleted.coder.json(value)
-                case .agentInstanceSessionCreated(let value): try WorkOS.Event.AgentInstanceSessionCreated.coder.json(value)
-                case .agentInstanceSessionRevoked(let value): try WorkOS.Event.AgentInstanceSessionRevoked.coder.json(value)
-                case .agentRegistrationClaimAttemptCreated(let value): try WorkOS.Event.AgentRegistrationClaimAttemptCreated.coder.json(value)
-                case .agentRegistrationClaimCompleted(let value): try WorkOS.Event.AgentRegistrationClaimCompleted.coder.json(value)
-                case .agentRegistrationCreated(let value): try WorkOS.Event.AgentRegistrationCreated.coder.json(value)
-                case .agentRegistrationCredentialIssued(let value): try WorkOS.Event.AgentRegistrationCredentialIssued.coder.json(value)
-                case .agentRegistrationDeleted(let value): try WorkOS.Event.AgentRegistrationDeleted.coder.json(value)
-                case .agentRegistrationExpired(let value): try WorkOS.Event.AgentRegistrationExpired.coder.json(value)
-                case .agentRegistrationOrganizationSwitched(let value): try WorkOS.Event.AgentRegistrationOrganizationSwitched.coder.json(value)
-                case .agentRegistrationRefreshed(let value): try WorkOS.Event.AgentRegistrationRefreshed.coder.json(value)
-                case .agentRegistrationRevoked(let value): try WorkOS.Event.AgentRegistrationRevoked.coder.json(value)
-                case .apiKeyCreated(let value): try WorkOS.Event.ApiKeyCreated.coder.json(value)
-                case .apiKeyRevoked(let value): try WorkOS.Event.ApiKeyRevoked.coder.json(value)
-                case .apiKeyUpdated(let value): try WorkOS.Event.ApiKeyUpdated.coder.json(value)
-                case .applicationClientAccessDenied(let value): try WorkOS.Event.ApplicationClientAccessDenied.coder.json(value)
-                case .applicationGrantCreated(let value): try WorkOS.Event.ApplicationGrantCreated.coder.json(value)
-                case .applicationGrantDownscoped(let value): try WorkOS.Event.ApplicationGrantDownscoped.coder.json(value)
-                case .applicationGrantRevoked(let value): try WorkOS.Event.ApplicationGrantRevoked.coder.json(value)
-                case .applicationTokenExchangeFailed(let value): try WorkOS.Event.ApplicationTokenExchangeFailed.coder.json(value)
-                case .applicationTokenExchangeSucceeded(let value): try WorkOS.Event.ApplicationTokenExchangeSucceeded.coder.json(value)
-                case .authenticationEmailVerificationFailed(let value): try WorkOS.Event.AuthenticationEmailVerificationFailed.coder.json(value)
-                case .authenticationEmailVerificationSucceeded(let value): try WorkOS.Event.AuthenticationEmailVerificationSucceeded.coder.json(value)
-                case .authenticationFactorCreated(let value): try WorkOS.Event.AuthenticationFactorCreated.coder.json(value)
-                case .authenticationFactorDeleted(let value): try WorkOS.Event.AuthenticationFactorDeleted.coder.json(value)
-                case .authenticationFactorVerified(let value): try WorkOS.Event.AuthenticationFactorVerified.coder.json(value)
-                case .authenticationMagicAuthFailed(let value): try WorkOS.Event.AuthenticationMagicAuthFailed.coder.json(value)
-                case .authenticationMagicAuthSucceeded(let value): try WorkOS.Event.AuthenticationMagicAuthSucceeded.coder.json(value)
-                case .authenticationMfaFailed(let value): try WorkOS.Event.AuthenticationMfaFailed.coder.json(value)
-                case .authenticationMfaSucceeded(let value): try WorkOS.Event.AuthenticationMfaSucceeded.coder.json(value)
-                case .authenticationOauthFailed(let value): try WorkOS.Event.AuthenticationOauthFailed.coder.json(value)
-                case .authenticationOauthSucceeded(let value): try WorkOS.Event.AuthenticationOauthSucceeded.coder.json(value)
-                case .authenticationPasskeyFailed(let value): try WorkOS.Event.AuthenticationPasskeyFailed.coder.json(value)
-                case .authenticationPasskeySucceeded(let value): try WorkOS.Event.AuthenticationPasskeySucceeded.coder.json(value)
-                case .authenticationPasswordFailed(let value): try WorkOS.Event.AuthenticationPasswordFailed.coder.json(value)
-                case .authenticationPasswordSucceeded(let value): try WorkOS.Event.AuthenticationPasswordSucceeded.coder.json(value)
-                case .authenticationRadarRiskDetected(let value): try WorkOS.Event.AuthenticationRadarRiskDetected.coder.json(value)
-                case .authenticationReauthenticationSucceeded(let value): try WorkOS.Event.AuthenticationReauthenticationSucceeded.coder.json(value)
-                case .authenticationSsoFailed(let value): try WorkOS.Event.AuthenticationSsoFailed.coder.json(value)
-                case .authenticationSsoStarted(let value): try WorkOS.Event.AuthenticationSsoStarted.coder.json(value)
-                case .authenticationSsoSucceeded(let value): try WorkOS.Event.AuthenticationSsoSucceeded.coder.json(value)
-                case .authenticationSsoTimedOut(let value): try WorkOS.Event.AuthenticationSsoTimedOut.coder.json(value)
-                case .connectionActivated(let value): try WorkOS.Event.ConnectionActivated.coder.json(value)
-                case .connectionDeactivated(let value): try WorkOS.Event.ConnectionDeactivated.coder.json(value)
-                case .connectionDeleted(let value): try WorkOS.Event.ConnectionDeleted.coder.json(value)
-                case .connectionSamlCertificateRenewalRequired(let value): try WorkOS.Event.ConnectionSamlCertificateRenewalRequired.coder.json(value)
-                case .connectionSamlCertificateRenewed(let value): try WorkOS.Event.ConnectionSamlCertificateRenewed.coder.json(value)
-                case .connectionSamlCertificateReplaced(let value): try WorkOS.Event.ConnectionSamlCertificateReplaced.coder.json(value)
-                case .connectionSamlCertificateRetired(let value): try WorkOS.Event.ConnectionSamlCertificateRetired.coder.json(value)
-                case .dsyncActivated(let value): try WorkOS.Event.DsyncActivated.coder.json(value)
-                case .dsyncDeleted(let value): try WorkOS.Event.DsyncDeleted.coder.json(value)
-                case .dsyncGroupCreated(let value): try WorkOS.Event.DsyncGroupCreated.coder.json(value)
-                case .dsyncGroupDeleted(let value): try WorkOS.Event.DsyncGroupDeleted.coder.json(value)
-                case .dsyncGroupUpdated(let value): try WorkOS.Event.DsyncGroupUpdated.coder.json(value)
-                case .dsyncTokenCreated(let value): try WorkOS.Event.DsyncTokenCreated.coder.json(value)
-                case .dsyncTokenRevoked(let value): try WorkOS.Event.DsyncTokenRevoked.coder.json(value)
-                case .dsyncGroupUserAdded(let value): try WorkOS.Event.DsyncGroupUserAdded.coder.json(value)
-                case .dsyncUserCreated(let value): try WorkOS.Event.DsyncUserCreated.coder.json(value)
-                case .dsyncUserDeleted(let value): try WorkOS.Event.DsyncUserDeleted.coder.json(value)
-                case .dsyncGroupUserRemoved(let value): try WorkOS.Event.DsyncGroupUserRemoved.coder.json(value)
-                case .dsyncUserUpdated(let value): try WorkOS.Event.DsyncUserUpdated.coder.json(value)
-                case .emailVerificationCreated(let value): try WorkOS.Event.EmailVerificationCreated.coder.json(value)
-                case .featureFlagsFlagCreated(let value): try WorkOS.Event.FeatureFlagsFlagCreated.coder.json(value)
-                case .featureFlagsFlagDeleted(let value): try WorkOS.Event.FeatureFlagsFlagDeleted.coder.json(value)
-                case .featureFlagsFlagRuleCreated(let value): try WorkOS.Event.FeatureFlagsFlagRuleCreated.coder.json(value)
-                case .featureFlagsFlagRuleDeleted(let value): try WorkOS.Event.FeatureFlagsFlagRuleDeleted.coder.json(value)
-                case .featureFlagsFlagRuleUpdated(let value): try WorkOS.Event.FeatureFlagsFlagRuleUpdated.coder.json(value)
-                case .featureFlagsFlagUpdated(let value): try WorkOS.Event.FeatureFlagsFlagUpdated.coder.json(value)
-                case .flagCreated(let value): try WorkOS.Event.FlagCreated.coder.json(value)
-                case .flagDeleted(let value): try WorkOS.Event.FlagDeleted.coder.json(value)
-                case .flagRuleUpdated(let value): try WorkOS.Event.FlagRuleUpdated.coder.json(value)
-                case .featureFlagsFlagTargetCreated(let value): try WorkOS.Event.FeatureFlagsFlagTargetCreated.coder.json(value)
-                case .featureFlagsFlagTargetDeleted(let value): try WorkOS.Event.FeatureFlagsFlagTargetDeleted.coder.json(value)
-                case .flagUpdated(let value): try WorkOS.Event.FlagUpdated.coder.json(value)
-                case .groupCreated(let value): try WorkOS.Event.GroupCreated.coder.json(value)
-                case .groupDeleted(let value): try WorkOS.Event.GroupDeleted.coder.json(value)
-                case .groupMemberAdded(let value): try WorkOS.Event.GroupMemberAdded.coder.json(value)
-                case .groupMemberRemoved(let value): try WorkOS.Event.GroupMemberRemoved.coder.json(value)
-                case .groupUpdated(let value): try WorkOS.Event.GroupUpdated.coder.json(value)
-                case .invitationAccepted(let value): try WorkOS.Event.InvitationAccepted.coder.json(value)
-                case .invitationCreated(let value): try WorkOS.Event.InvitationCreated.coder.json(value)
-                case .invitationResent(let value): try WorkOS.Event.InvitationResent.coder.json(value)
-                case .invitationRevoked(let value): try WorkOS.Event.InvitationRevoked.coder.json(value)
-                case .issuerTrustCreated(let value): try WorkOS.Event.IssuerTrustCreated.coder.json(value)
-                case .issuerTrustDeleted(let value): try WorkOS.Event.IssuerTrustDeleted.coder.json(value)
-                case .issuerTrustUpdated(let value): try WorkOS.Event.IssuerTrustUpdated.coder.json(value)
-                case .magicAuthCreated(let value): try WorkOS.Event.MagicAuthCreated.coder.json(value)
-                case .organizationCreated(let value): try WorkOS.Event.OrganizationCreated.coder.json(value)
-                case .organizationDeleted(let value): try WorkOS.Event.OrganizationDeleted.coder.json(value)
-                case .organizationDomainCreated(let value): try WorkOS.Event.OrganizationDomainCreated.coder.json(value)
-                case .organizationDomainDeleted(let value): try WorkOS.Event.OrganizationDomainDeleted.coder.json(value)
-                case .organizationDomainUpdated(let value): try WorkOS.Event.OrganizationDomainUpdated.coder.json(value)
-                case .organizationDomainVerificationFailed(let value): try WorkOS.Event.OrganizationDomainVerificationFailed.coder.json(value)
-                case .organizationDomainVerified(let value): try WorkOS.Event.OrganizationDomainVerified.coder.json(value)
-                case .organizationMembershipCreated(let value): try WorkOS.Event.OrganizationMembershipCreated.coder.json(value)
-                case .organizationMembershipDeleted(let value): try WorkOS.Event.OrganizationMembershipDeleted.coder.json(value)
-                case .organizationMembershipUpdated(let value): try WorkOS.Event.OrganizationMembershipUpdated.coder.json(value)
-                case .organizationRoleCreated(let value): try WorkOS.Event.OrganizationRoleCreated.coder.json(value)
-                case .organizationRoleDeleted(let value): try WorkOS.Event.OrganizationRoleDeleted.coder.json(value)
-                case .organizationRoleUpdated(let value): try WorkOS.Event.OrganizationRoleUpdated.coder.json(value)
-                case .organizationUpdated(let value): try WorkOS.Event.OrganizationUpdated.coder.json(value)
-                case .passwordResetCreated(let value): try WorkOS.Event.PasswordResetCreated.coder.json(value)
-                case .passwordResetSucceeded(let value): try WorkOS.Event.PasswordResetSucceeded.coder.json(value)
-                case .permissionCreated(let value): try WorkOS.Event.PermissionCreated.coder.json(value)
-                case .permissionDeleted(let value): try WorkOS.Event.PermissionDeleted.coder.json(value)
-                case .permissionUpdated(let value): try WorkOS.Event.PermissionUpdated.coder.json(value)
-                case .pipesAccountConnectionAddFailed(let value): try WorkOS.Event.PipesAccountConnectionAddFailed.coder.json(value)
-                case .pipesAccountConnectionConnected(let value): try WorkOS.Event.PipesAccountConnectionConnected.coder.json(value)
-                case .pipesAccountConnectionConnectionFailed(let value): try WorkOS.Event.PipesAccountConnectionConnectionFailed.coder.json(value)
-                case .pipesAccountConnectionDisconnected(let value): try WorkOS.Event.PipesAccountConnectionDisconnected.coder.json(value)
-                case .pipesAccountConnectionReauthorizationNeeded(let value): try WorkOS.Event.PipesAccountConnectionReauthorizationNeeded.coder.json(value)
-                case .pipesConnectedAccountConnected(let value): try WorkOS.Event.PipesConnectedAccountConnected.coder.json(value)
-                case .pipesConnectedAccountConnectionFailed(let value): try WorkOS.Event.PipesConnectedAccountConnectionFailed.coder.json(value)
-                case .pipesConnectedAccountDisconnected(let value): try WorkOS.Event.PipesConnectedAccountDisconnected.coder.json(value)
-                case .pipesConnectedAccountReauthorizationNeeded(let value): try WorkOS.Event.PipesConnectedAccountReauthorizationNeeded.coder.json(value)
-                case .protectedResourceCreated(let value): try WorkOS.Event.ProtectedResourceCreated.coder.json(value)
-                case .protectedResourceDeleted(let value): try WorkOS.Event.ProtectedResourceDeleted.coder.json(value)
-                case .protectedResourceUpdated(let value): try WorkOS.Event.ProtectedResourceUpdated.coder.json(value)
-                case .radarChallengeCreated(let value): try WorkOS.Event.RadarChallengeCreated.coder.json(value)
-                case .resourceExportCompleted(let value): try WorkOS.Event.ResourceExportCompleted.coder.json(value)
-                case .resourceExportCreated(let value): try WorkOS.Event.ResourceExportCreated.coder.json(value)
-                case .resourceExportDownloaded(let value): try WorkOS.Event.ResourceExportDownloaded.coder.json(value)
-                case .resourceExportFailed(let value): try WorkOS.Event.ResourceExportFailed.coder.json(value)
-                case .roleCreated(let value): try WorkOS.Event.RoleCreated.coder.json(value)
-                case .roleDeleted(let value): try WorkOS.Event.RoleDeleted.coder.json(value)
-                case .roleUpdated(let value): try WorkOS.Event.RoleUpdated.coder.json(value)
-                case .sessionCreated(let value): try WorkOS.Event.SessionCreated.coder.json(value)
-                case .sessionRevoked(let value): try WorkOS.Event.SessionRevoked.coder.json(value)
-                case .userCreated(let value): try WorkOS.Event.UserCreated.coder.json(value)
-                case .userDeleted(let value): try WorkOS.Event.UserDeleted.coder.json(value)
-                case .userUpdated(let value): try WorkOS.Event.UserUpdated.coder.json(value)
-                case .vaultByokKeyDeleted(let value): try WorkOS.Event.VaultByokKeyDeleted.coder.json(value)
-                case .vaultByokKeyVerificationCompleted(let value): try WorkOS.Event.VaultByokKeyVerificationCompleted.coder.json(value)
-                case .vaultDataCreated(let value): try WorkOS.Event.VaultDataCreated.coder.json(value)
-                case .vaultDataDeleted(let value): try WorkOS.Event.VaultDataDeleted.coder.json(value)
-                case .vaultDataRead(let value): try WorkOS.Event.VaultDataRead.coder.json(value)
-                case .vaultDataUpdated(let value): try WorkOS.Event.VaultDataUpdated.coder.json(value)
-                case .vaultDekDecrypted(let value): try WorkOS.Event.VaultDekDecrypted.coder.json(value)
-                case .vaultDekRead(let value): try WorkOS.Event.VaultDekRead.coder.json(value)
-                case .vaultDekRekeyed(let value): try WorkOS.Event.VaultDekRekeyed.coder.json(value)
-                case .vaultKekCreated(let value): try WorkOS.Event.VaultKekCreated.coder.json(value)
-                case .vaultKekDeleted(let value): try WorkOS.Event.VaultKekDeleted.coder.json(value)
-                case .vaultMetadataRead(let value): try WorkOS.Event.VaultMetadataRead.coder.json(value)
-                case .vaultNamesListed(let value): try WorkOS.Event.VaultNamesListed.coder.json(value)
-                case .waitlistUserApproved(let value): try WorkOS.Event.WaitlistUserApproved.coder.json(value)
-                case .waitlistUserCreated(let value): try WorkOS.Event.WaitlistUserCreated.coder.json(value)
-                case .waitlistUserDenied(let value): try WorkOS.Event.WaitlistUserDenied.coder.json(value)
-                case .other(let value): value
+                case .actionAuthenticationDenied(let value): return try WorkOS.Event.ActionAuthenticationDenied.coder.json(value)
+                case .actionUserRegistrationDenied(let value): return try WorkOS.Event.ActionUserRegistrationDenied.coder.json(value)
+                case .agentBlueprintCreated(let value): return try WorkOS.Event.AgentBlueprintCreated.coder.json(value)
+                case .agentBlueprintDeleted(let value): return try WorkOS.Event.AgentBlueprintDeleted.coder.json(value)
+                case .agentBlueprintUpdated(let value): return try WorkOS.Event.AgentBlueprintUpdated.coder.json(value)
+                case .agentIdentityDeleted(let value): return try WorkOS.Event.AgentIdentityDeleted.coder.json(value)
+                case .agentIdentityMerged(let value): return try WorkOS.Event.AgentIdentityMerged.coder.json(value)
+                case .agentInstanceCreated(let value): return try WorkOS.Event.AgentInstanceCreated.coder.json(value)
+                case .agentInstanceDeleted(let value): return try WorkOS.Event.AgentInstanceDeleted.coder.json(value)
+                case .agentInstanceSessionCreated(let value): return try WorkOS.Event.AgentInstanceSessionCreated.coder.json(value)
+                case .agentInstanceSessionRevoked(let value): return try WorkOS.Event.AgentInstanceSessionRevoked.coder.json(value)
+                case .agentRegistrationClaimAttemptCreated(let value): return try WorkOS.Event.AgentRegistrationClaimAttemptCreated.coder.json(value)
+                case .agentRegistrationClaimCompleted(let value): return try WorkOS.Event.AgentRegistrationClaimCompleted.coder.json(value)
+                case .agentRegistrationCreated(let value): return try WorkOS.Event.AgentRegistrationCreated.coder.json(value)
+                case .agentRegistrationCredentialIssued(let value): return try WorkOS.Event.AgentRegistrationCredentialIssued.coder.json(value)
+                case .agentRegistrationDeleted(let value): return try WorkOS.Event.AgentRegistrationDeleted.coder.json(value)
+                case .agentRegistrationExpired(let value): return try WorkOS.Event.AgentRegistrationExpired.coder.json(value)
+                case .agentRegistrationOrganizationSwitched(let value): return try WorkOS.Event.AgentRegistrationOrganizationSwitched.coder.json(value)
+                case .agentRegistrationRefreshed(let value): return try WorkOS.Event.AgentRegistrationRefreshed.coder.json(value)
+                case .agentRegistrationRevoked(let value): return try WorkOS.Event.AgentRegistrationRevoked.coder.json(value)
+                case .apiKeyCreated(let value): return try WorkOS.Event.ApiKeyCreated.coder.json(value)
+                case .apiKeyRevoked(let value): return try WorkOS.Event.ApiKeyRevoked.coder.json(value)
+                case .apiKeyUpdated(let value): return try WorkOS.Event.ApiKeyUpdated.coder.json(value)
+                case .applicationClientAccessDenied(let value): return try WorkOS.Event.ApplicationClientAccessDenied.coder.json(value)
+                case .applicationGrantCreated(let value): return try WorkOS.Event.ApplicationGrantCreated.coder.json(value)
+                case .applicationGrantDownscoped(let value): return try WorkOS.Event.ApplicationGrantDownscoped.coder.json(value)
+                case .applicationGrantRevoked(let value): return try WorkOS.Event.ApplicationGrantRevoked.coder.json(value)
+                case .applicationTokenExchangeFailed(let value): return try WorkOS.Event.ApplicationTokenExchangeFailed.coder.json(value)
+                case .applicationTokenExchangeSucceeded(let value): return try WorkOS.Event.ApplicationTokenExchangeSucceeded.coder.json(value)
+                case .authenticationEmailVerificationFailed(let value): return try WorkOS.Event.AuthenticationEmailVerificationFailed.coder.json(value)
+                case .authenticationEmailVerificationSucceeded(let value): return try WorkOS.Event.AuthenticationEmailVerificationSucceeded.coder.json(value)
+                case .authenticationFactorCreated(let value): return try WorkOS.Event.AuthenticationFactorCreated.coder.json(value)
+                case .authenticationFactorDeleted(let value): return try WorkOS.Event.AuthenticationFactorDeleted.coder.json(value)
+                case .authenticationFactorVerified(let value): return try WorkOS.Event.AuthenticationFactorVerified.coder.json(value)
+                case .authenticationMagicAuthFailed(let value): return try WorkOS.Event.AuthenticationMagicAuthFailed.coder.json(value)
+                case .authenticationMagicAuthSucceeded(let value): return try WorkOS.Event.AuthenticationMagicAuthSucceeded.coder.json(value)
+                case .authenticationMfaFailed(let value): return try WorkOS.Event.AuthenticationMfaFailed.coder.json(value)
+                case .authenticationMfaSucceeded(let value): return try WorkOS.Event.AuthenticationMfaSucceeded.coder.json(value)
+                case .authenticationOauthFailed(let value): return try WorkOS.Event.AuthenticationOauthFailed.coder.json(value)
+                case .authenticationOauthSucceeded(let value): return try WorkOS.Event.AuthenticationOauthSucceeded.coder.json(value)
+                case .authenticationPasskeyFailed(let value): return try WorkOS.Event.AuthenticationPasskeyFailed.coder.json(value)
+                case .authenticationPasskeySucceeded(let value): return try WorkOS.Event.AuthenticationPasskeySucceeded.coder.json(value)
+                case .authenticationPasswordFailed(let value): return try WorkOS.Event.AuthenticationPasswordFailed.coder.json(value)
+                case .authenticationPasswordSucceeded(let value): return try WorkOS.Event.AuthenticationPasswordSucceeded.coder.json(value)
+                case .authenticationRadarRiskDetected(let value): return try WorkOS.Event.AuthenticationRadarRiskDetected.coder.json(value)
+                case .authenticationReauthenticationSucceeded(let value): return try WorkOS.Event.AuthenticationReauthenticationSucceeded.coder.json(value)
+                case .authenticationSsoFailed(let value): return try WorkOS.Event.AuthenticationSsoFailed.coder.json(value)
+                case .authenticationSsoStarted(let value): return try WorkOS.Event.AuthenticationSsoStarted.coder.json(value)
+                case .authenticationSsoSucceeded(let value): return try WorkOS.Event.AuthenticationSsoSucceeded.coder.json(value)
+                case .authenticationSsoTimedOut(let value): return try WorkOS.Event.AuthenticationSsoTimedOut.coder.json(value)
+                case .connectionActivated(let value): return try WorkOS.Event.ConnectionActivated.coder.json(value)
+                case .connectionDeactivated(let value): return try WorkOS.Event.ConnectionDeactivated.coder.json(value)
+                case .connectionDeleted(let value): return try WorkOS.Event.ConnectionDeleted.coder.json(value)
+                case .connectionSamlCertificateRenewalRequired(let value): return try WorkOS.Event.ConnectionSamlCertificateRenewalRequired.coder.json(value)
+                case .connectionSamlCertificateRenewed(let value): return try WorkOS.Event.ConnectionSamlCertificateRenewed.coder.json(value)
+                case .connectionSamlCertificateReplaced(let value): return try WorkOS.Event.ConnectionSamlCertificateReplaced.coder.json(value)
+                case .connectionSamlCertificateRetired(let value): return try WorkOS.Event.ConnectionSamlCertificateRetired.coder.json(value)
+                case .dsyncActivated(let value): return try WorkOS.Event.DsyncActivated.coder.json(value)
+                case .dsyncDeleted(let value): return try WorkOS.Event.DsyncDeleted.coder.json(value)
+                case .dsyncGroupCreated(let value): return try WorkOS.Event.DsyncGroupCreated.coder.json(value)
+                case .dsyncGroupDeleted(let value): return try WorkOS.Event.DsyncGroupDeleted.coder.json(value)
+                case .dsyncGroupUpdated(let value): return try WorkOS.Event.DsyncGroupUpdated.coder.json(value)
+                case .dsyncTokenCreated(let value): return try WorkOS.Event.DsyncTokenCreated.coder.json(value)
+                case .dsyncTokenRevoked(let value): return try WorkOS.Event.DsyncTokenRevoked.coder.json(value)
+                case .dsyncGroupUserAdded(let value): return try WorkOS.Event.DsyncGroupUserAdded.coder.json(value)
+                case .dsyncUserCreated(let value): return try WorkOS.Event.DsyncUserCreated.coder.json(value)
+                case .dsyncUserDeleted(let value): return try WorkOS.Event.DsyncUserDeleted.coder.json(value)
+                case .dsyncGroupUserRemoved(let value): return try WorkOS.Event.DsyncGroupUserRemoved.coder.json(value)
+                case .dsyncUserUpdated(let value): return try WorkOS.Event.DsyncUserUpdated.coder.json(value)
+                case .emailVerificationCreated(let value): return try WorkOS.Event.EmailVerificationCreated.coder.json(value)
+                case .featureFlagsFlagCreated(let value): return try WorkOS.Event.FeatureFlagsFlagCreated.coder.json(value)
+                case .featureFlagsFlagDeleted(let value): return try WorkOS.Event.FeatureFlagsFlagDeleted.coder.json(value)
+                case .featureFlagsFlagRuleCreated(let value): return try WorkOS.Event.FeatureFlagsFlagRuleCreated.coder.json(value)
+                case .featureFlagsFlagRuleDeleted(let value): return try WorkOS.Event.FeatureFlagsFlagRuleDeleted.coder.json(value)
+                case .featureFlagsFlagRuleUpdated(let value): return try WorkOS.Event.FeatureFlagsFlagRuleUpdated.coder.json(value)
+                case .featureFlagsFlagUpdated(let value): return try WorkOS.Event.FeatureFlagsFlagUpdated.coder.json(value)
+                case .flagCreated(let value): return try WorkOS.Event.FlagCreated.coder.json(value)
+                case .flagDeleted(let value): return try WorkOS.Event.FlagDeleted.coder.json(value)
+                case .flagRuleUpdated(let value): return try WorkOS.Event.FlagRuleUpdated.coder.json(value)
+                case .featureFlagsFlagTargetCreated(let value): return try WorkOS.Event.FeatureFlagsFlagTargetCreated.coder.json(value)
+                case .featureFlagsFlagTargetDeleted(let value): return try WorkOS.Event.FeatureFlagsFlagTargetDeleted.coder.json(value)
+                case .flagUpdated(let value): return try WorkOS.Event.FlagUpdated.coder.json(value)
+                case .groupCreated(let value): return try WorkOS.Event.GroupCreated.coder.json(value)
+                case .groupDeleted(let value): return try WorkOS.Event.GroupDeleted.coder.json(value)
+                case .groupMemberAdded(let value): return try WorkOS.Event.GroupMemberAdded.coder.json(value)
+                case .groupMemberRemoved(let value): return try WorkOS.Event.GroupMemberRemoved.coder.json(value)
+                case .groupUpdated(let value): return try WorkOS.Event.GroupUpdated.coder.json(value)
+                case .invitationAccepted(let value): return try WorkOS.Event.InvitationAccepted.coder.json(value)
+                case .invitationCreated(let value): return try WorkOS.Event.InvitationCreated.coder.json(value)
+                case .invitationResent(let value): return try WorkOS.Event.InvitationResent.coder.json(value)
+                case .invitationRevoked(let value): return try WorkOS.Event.InvitationRevoked.coder.json(value)
+                case .issuerTrustCreated(let value): return try WorkOS.Event.IssuerTrustCreated.coder.json(value)
+                case .issuerTrustDeleted(let value): return try WorkOS.Event.IssuerTrustDeleted.coder.json(value)
+                case .issuerTrustUpdated(let value): return try WorkOS.Event.IssuerTrustUpdated.coder.json(value)
+                case .magicAuthCreated(let value): return try WorkOS.Event.MagicAuthCreated.coder.json(value)
+                case .organizationCreated(let value): return try WorkOS.Event.OrganizationCreated.coder.json(value)
+                case .organizationDeleted(let value): return try WorkOS.Event.OrganizationDeleted.coder.json(value)
+                case .organizationDomainCreated(let value): return try WorkOS.Event.OrganizationDomainCreated.coder.json(value)
+                case .organizationDomainDeleted(let value): return try WorkOS.Event.OrganizationDomainDeleted.coder.json(value)
+                case .organizationDomainUpdated(let value): return try WorkOS.Event.OrganizationDomainUpdated.coder.json(value)
+                default: break
                 }
+                switch value {
+                case .organizationDomainVerificationFailed(let value): return try WorkOS.Event.OrganizationDomainVerificationFailed.coder.json(value)
+                case .organizationDomainVerified(let value): return try WorkOS.Event.OrganizationDomainVerified.coder.json(value)
+                case .organizationMembershipCreated(let value): return try WorkOS.Event.OrganizationMembershipCreated.coder.json(value)
+                case .organizationMembershipDeleted(let value): return try WorkOS.Event.OrganizationMembershipDeleted.coder.json(value)
+                case .organizationMembershipUpdated(let value): return try WorkOS.Event.OrganizationMembershipUpdated.coder.json(value)
+                case .organizationRoleCreated(let value): return try WorkOS.Event.OrganizationRoleCreated.coder.json(value)
+                case .organizationRoleDeleted(let value): return try WorkOS.Event.OrganizationRoleDeleted.coder.json(value)
+                case .organizationRoleUpdated(let value): return try WorkOS.Event.OrganizationRoleUpdated.coder.json(value)
+                case .organizationUpdated(let value): return try WorkOS.Event.OrganizationUpdated.coder.json(value)
+                case .passwordResetCreated(let value): return try WorkOS.Event.PasswordResetCreated.coder.json(value)
+                case .passwordResetSucceeded(let value): return try WorkOS.Event.PasswordResetSucceeded.coder.json(value)
+                case .permissionCreated(let value): return try WorkOS.Event.PermissionCreated.coder.json(value)
+                case .permissionDeleted(let value): return try WorkOS.Event.PermissionDeleted.coder.json(value)
+                case .permissionUpdated(let value): return try WorkOS.Event.PermissionUpdated.coder.json(value)
+                case .pipesAccountConnectionAddFailed(let value): return try WorkOS.Event.PipesAccountConnectionAddFailed.coder.json(value)
+                case .pipesAccountConnectionConnected(let value): return try WorkOS.Event.PipesAccountConnectionConnected.coder.json(value)
+                case .pipesAccountConnectionConnectionFailed(let value): return try WorkOS.Event.PipesAccountConnectionConnectionFailed.coder.json(value)
+                case .pipesAccountConnectionDisconnected(let value): return try WorkOS.Event.PipesAccountConnectionDisconnected.coder.json(value)
+                case .pipesAccountConnectionReauthorizationNeeded(let value): return try WorkOS.Event.PipesAccountConnectionReauthorizationNeeded.coder.json(value)
+                case .pipesConnectedAccountConnected(let value): return try WorkOS.Event.PipesConnectedAccountConnected.coder.json(value)
+                case .pipesConnectedAccountConnectionFailed(let value): return try WorkOS.Event.PipesConnectedAccountConnectionFailed.coder.json(value)
+                case .pipesConnectedAccountDisconnected(let value): return try WorkOS.Event.PipesConnectedAccountDisconnected.coder.json(value)
+                case .pipesConnectedAccountReauthorizationNeeded(let value): return try WorkOS.Event.PipesConnectedAccountReauthorizationNeeded.coder.json(value)
+                case .protectedResourceCreated(let value): return try WorkOS.Event.ProtectedResourceCreated.coder.json(value)
+                case .protectedResourceDeleted(let value): return try WorkOS.Event.ProtectedResourceDeleted.coder.json(value)
+                case .protectedResourceUpdated(let value): return try WorkOS.Event.ProtectedResourceUpdated.coder.json(value)
+                case .radarChallengeCreated(let value): return try WorkOS.Event.RadarChallengeCreated.coder.json(value)
+                case .resourceExportCompleted(let value): return try WorkOS.Event.ResourceExportCompleted.coder.json(value)
+                case .resourceExportCreated(let value): return try WorkOS.Event.ResourceExportCreated.coder.json(value)
+                case .resourceExportDownloaded(let value): return try WorkOS.Event.ResourceExportDownloaded.coder.json(value)
+                case .resourceExportFailed(let value): return try WorkOS.Event.ResourceExportFailed.coder.json(value)
+                case .roleCreated(let value): return try WorkOS.Event.RoleCreated.coder.json(value)
+                case .roleDeleted(let value): return try WorkOS.Event.RoleDeleted.coder.json(value)
+                case .roleUpdated(let value): return try WorkOS.Event.RoleUpdated.coder.json(value)
+                case .sessionCreated(let value): return try WorkOS.Event.SessionCreated.coder.json(value)
+                case .sessionRevoked(let value): return try WorkOS.Event.SessionRevoked.coder.json(value)
+                case .userCreated(let value): return try WorkOS.Event.UserCreated.coder.json(value)
+                case .userDeleted(let value): return try WorkOS.Event.UserDeleted.coder.json(value)
+                case .userUpdated(let value): return try WorkOS.Event.UserUpdated.coder.json(value)
+                case .vaultByokKeyDeleted(let value): return try WorkOS.Event.VaultByokKeyDeleted.coder.json(value)
+                case .vaultByokKeyVerificationCompleted(let value): return try WorkOS.Event.VaultByokKeyVerificationCompleted.coder.json(value)
+                case .vaultDataCreated(let value): return try WorkOS.Event.VaultDataCreated.coder.json(value)
+                case .vaultDataDeleted(let value): return try WorkOS.Event.VaultDataDeleted.coder.json(value)
+                case .vaultDataRead(let value): return try WorkOS.Event.VaultDataRead.coder.json(value)
+                case .vaultDataUpdated(let value): return try WorkOS.Event.VaultDataUpdated.coder.json(value)
+                case .vaultDekDecrypted(let value): return try WorkOS.Event.VaultDekDecrypted.coder.json(value)
+                case .vaultDekRead(let value): return try WorkOS.Event.VaultDekRead.coder.json(value)
+                case .vaultDekRekeyed(let value): return try WorkOS.Event.VaultDekRekeyed.coder.json(value)
+                case .vaultKekCreated(let value): return try WorkOS.Event.VaultKekCreated.coder.json(value)
+                case .vaultKekDeleted(let value): return try WorkOS.Event.VaultKekDeleted.coder.json(value)
+                case .vaultMetadataRead(let value): return try WorkOS.Event.VaultMetadataRead.coder.json(value)
+                case .vaultNamesListed(let value): return try WorkOS.Event.VaultNamesListed.coder.json(value)
+                case .waitlistUserApproved(let value): return try WorkOS.Event.WaitlistUserApproved.coder.json(value)
+                case .waitlistUserCreated(let value): return try WorkOS.Event.WaitlistUserCreated.coder.json(value)
+                case .waitlistUserDenied(let value): return try WorkOS.Event.WaitlistUserDenied.coder.json(value)
+                default: break
+                }
+                throw .unknown
             }
         )
     }
@@ -17432,6 +17449,7 @@ extension WorkOS.Event {
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var context: WorkOS.EventContext?
 
+        @inline(never)
         public init(id: String, data: WorkOS.Event.ApplicationGrantCreated.Data, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, context: WorkOS.EventContext? = nil) {
             self.id = id
             self.data = data
@@ -18912,6 +18930,7 @@ extension WorkOS.Event {
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var context: WorkOS.EventContext?
 
+        @inline(never)
         public init(id: String, data: WorkOS.Event.DsyncGroupUserAdded.Data, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, context: WorkOS.EventContext? = nil) {
             self.id = id
             self.data = data
@@ -19023,6 +19042,7 @@ extension WorkOS.Event {
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var context: WorkOS.EventContext?
 
+        @inline(never)
         public init(id: String, data: WorkOS.Event.DsyncGroupUserRemoved.Data, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, context: WorkOS.EventContext? = nil) {
             self.id = id
             self.data = data

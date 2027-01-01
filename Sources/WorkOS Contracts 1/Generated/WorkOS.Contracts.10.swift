@@ -119,7 +119,7 @@ extension WorkOSContracts1.Agents.Sessions.Request.ListQuery {
 }
 
 extension WorkOSContracts1.Agents.Sessions.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ListMetadata: Hashable, Sendable, JSON.Coded {
         public var before: String?
         public var after: String?

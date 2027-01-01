@@ -6,7 +6,7 @@ public import JSON_Macros
 public import WorkOS_Types_1
 
 extension WorkOS {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct RadarDetection: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.RadarDetection.Object
         public var id: String
@@ -274,7 +274,7 @@ extension WorkOS.RadarDetection {
 }
 
 extension WorkOS.RadarDetection {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Location: Hashable, Sendable, JSON.Coded {
         public var city: String?
         public var country: String?

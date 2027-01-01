@@ -5,7 +5,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension WorkOS {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct UserApiKey: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.UserApiKey.Object
         public var id: String

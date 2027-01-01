@@ -35,7 +35,7 @@ extension WorkOS.EventList {
 }
 
 extension WorkOS.EventList {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ListMetadata: Hashable, Sendable, JSON.Coded {
         public var after: String?
 

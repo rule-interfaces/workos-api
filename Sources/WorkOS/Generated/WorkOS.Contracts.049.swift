@@ -1,5 +1,4 @@
 public import WorkOS_Contracts_1
-public import WorkOS_Types
 public import WorkOS_Types_1
 
 extension WorkOS.Path.Authorization.OrganizationMembership.Resource {

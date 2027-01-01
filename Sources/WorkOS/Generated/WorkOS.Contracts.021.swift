@@ -1,4 +1,4 @@
-public import WorkOS_Contracts_1
+import WorkOS_Contracts_1
 public import WorkOS_Types
 public import WorkOS_Types_1
 
@@ -13,10 +13,10 @@ extension WorkOS.Path.AuditLogs {
 }
 
 extension WorkOS.Path.AuditLogs.Events {
-    public func create(
-        _ headers: WorkOSContracts1.AuditLogs.Events.Request.CreateHeaders,
-        _ request: WorkOSContracts1.AuditLogs.Events.Request.Create
-    ) async throws(WorkOS.Failure) -> WorkOS.AuditLogEventCreateResponse {
-        try await self.contract.auditLogs.events.create(headers, request)
+    public func create(organizationId: String, event: WorkOS.AuditLogEvent, idempotencyKey: String? = nil) async throws(WorkOS.Failure) -> WorkOS.AuditLogEventCreateResponse {
+        try await self.contract.auditLogs.events.create(
+            WorkOSContracts1.AuditLogs.Events.Request.CreateHeaders(idempotencyKey: idempotencyKey),
+            WorkOSContracts1.AuditLogs.Events.Request.Create(organizationId: organizationId, event: event)
+        )
     }
 }

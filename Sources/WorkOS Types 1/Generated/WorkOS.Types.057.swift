@@ -302,7 +302,7 @@ extension WorkOS.DataIntegration {
 }
 
 extension WorkOS.DataIntegration {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Credentials: Hashable, Sendable, JSON.Coded {
         public var type: WorkOS.DataIntegration.Credentials.TypeValue
         public var clientId: String?
@@ -317,7 +317,7 @@ extension WorkOS.DataIntegration {
 }
 
 extension WorkOS.DataIntegration {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Installation: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var connectionRole: WorkOS.DataIntegration.Installation.ConnectionRole
@@ -349,7 +349,7 @@ extension WorkOS.DataIntegration {
 }
 
 extension WorkOS.DataIntegration {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct CustomProvider: Hashable, Sendable, JSON.Coded {
         public var name: String
         public var pkceEnabled: Bool

@@ -132,7 +132,7 @@ extension WorkOSContracts1.Authorization.Permissions {
 }
 
 extension WorkOSContracts1.Authorization.Permissions.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public let object: WorkOSContracts1.Authorization.Permissions.Reply.Create.Object
         public var id: String

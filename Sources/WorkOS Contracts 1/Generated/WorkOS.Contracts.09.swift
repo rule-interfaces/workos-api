@@ -116,7 +116,7 @@ extension WorkOSContracts1.Agents.Registrations.Request.ListQuery {
 }
 
 extension WorkOSContracts1.Agents.Registrations.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ListMetadata: Hashable, Sendable, JSON.Coded {
         public var before: String?
         public var after: String?

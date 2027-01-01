@@ -165,7 +165,7 @@ extension WorkOSContracts3.UserManagement.Users.Sessions.Reply.List.Data {
 }
 
 extension WorkOSContracts3.UserManagement.Users.Sessions.Reply.List.Data {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Impersonator: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var reason: String?
@@ -203,7 +203,7 @@ extension WorkOSContracts3.UserManagement.Users.Sessions.Reply.List.Data {
 }
 
 extension WorkOSContracts3.UserManagement.Users.Sessions.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ListMetadata: Hashable, Sendable, JSON.Coded {
         public var before: String?
         public var after: String?

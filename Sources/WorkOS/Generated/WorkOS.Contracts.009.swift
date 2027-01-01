@@ -1,5 +1,4 @@
 public import WorkOS_Contracts_1
-public import WorkOS_Types
 
 extension WorkOS.Path.Agents {
     public struct Registrations: Sendable {

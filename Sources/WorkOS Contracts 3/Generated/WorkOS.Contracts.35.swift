@@ -125,7 +125,7 @@ extension WorkOSContracts3.UserManagement.Users.ConnectedAccounts.Request {
 }
 
 extension WorkOSContracts3.UserManagement.Users.ConnectedAccounts.Request {
-    public struct UpdateIdSlugQueryHeaders2: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateIdSlugQueryHeaders2: Hashable, HTTP.Header.Record {
         public var idempotencyKey: String?
 
         public init(idempotencyKey: String? = nil) {

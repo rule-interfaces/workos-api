@@ -30,7 +30,7 @@ extension WorkOS {
 }
 
 extension WorkOS.RadarDetectionPreviousAttempt {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Location: Hashable, Sendable, JSON.Coded {
         public var city: String?
         public var country: String?

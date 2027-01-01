@@ -112,7 +112,7 @@ extension WorkOSContracts2.Directories.Users.Request.ListQuery {
 }
 
 extension WorkOSContracts2.Directories.Users.Reply.List {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct ListMetadata: Hashable, Sendable, JSON.Coded {
         public var before: String?
         public var after: String?

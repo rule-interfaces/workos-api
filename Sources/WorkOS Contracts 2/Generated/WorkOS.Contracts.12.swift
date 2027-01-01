@@ -36,7 +36,7 @@ extension WorkOSContracts2.FeatureFlags.Disable {
 }
 
 extension WorkOSContracts2.FeatureFlags.Disable.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Replace: Hashable, Sendable, JSON.Coded {
         public let object: WorkOSContracts2.FeatureFlags.Disable.Reply.Replace.Object
         public var id: String
@@ -114,7 +114,7 @@ extension WorkOSContracts2.FeatureFlags.Disable.Reply.Replace {
 }
 
 extension WorkOSContracts2.FeatureFlags.Disable.Reply.Replace {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Owner: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var firstName: String?

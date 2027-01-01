@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension WorkOS {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DataIntegrationCredentials: Hashable, Sendable, JSON.Coded {
         public var credentialsType: WorkOS.DataIntegrationCredentials.CredentialsType
         public var hasCredentials: Bool

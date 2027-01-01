@@ -169,7 +169,7 @@ extension WorkOSContracts3.UserManagement.Invitations {
 }
 
 extension WorkOSContracts3.UserManagement.Invitations.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Accept: Hashable, Sendable, JSON.Coded {
         public let object: WorkOSContracts3.UserManagement.Invitations.Reply.Accept.Object
         public var id: String
@@ -257,7 +257,7 @@ extension WorkOSContracts3.UserManagement.Invitations.Reply {
 }
 
 extension WorkOSContracts3.UserManagement.Invitations.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Revoke: Hashable, Sendable, JSON.Coded {
         public let object: WorkOSContracts3.UserManagement.Invitations.Reply.Revoke.Object
         public var id: String

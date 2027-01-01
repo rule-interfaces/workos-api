@@ -122,7 +122,7 @@ extension WorkOS.AuthenticateResponse {
 }
 
 extension WorkOS.AuthenticateResponse {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Impersonator: Hashable, Sendable, JSON.Coded {
         public var email: String
         public var reason: String?

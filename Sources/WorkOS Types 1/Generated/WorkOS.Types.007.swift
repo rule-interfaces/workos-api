@@ -5,7 +5,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension WorkOS {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AgentRegistration: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var agentIdentity: WorkOS.AgentRegistration.AgentIdentity
@@ -115,7 +115,7 @@ extension WorkOS.AgentRegistration.Claim {
 }
 
 extension WorkOS.AgentRegistration {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AgentIdentity: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
@@ -151,7 +151,7 @@ extension WorkOS.AgentRegistration {
 }
 
 extension WorkOS.AgentRegistration {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Claim: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>

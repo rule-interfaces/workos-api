@@ -5,7 +5,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension WorkOS {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct AuthorizationResource: Hashable, Sendable, JSON.Coded {
         public let object: WorkOS.AuthorizationResource.Object
         public var name: String

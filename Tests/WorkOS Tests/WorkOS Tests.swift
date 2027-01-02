@@ -20,7 +20,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"success":true}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"success":true}"#))
             }
             let client = try WorkOS.client(key: "sk_test", over: network)
             let reply = try await WorkOS.Path(WorkOS.API(over: client)).auditLogs.events.create(
@@ -42,7 +42,7 @@
             #expect(request.headers[.init(unchecked: "idempotency-key")].map(\.text) == ["key-1"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
             #expect(
-                Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)
+                Swift::String(decoding: request.content ?? [], as: UTF8.self)
                     == #"{"organization_id":"org_1","event":{"action":"user.signed_in","actor":{"id":"user_1","type":"user"},"targets":[{"id":"team_1","type":"team"}],"context":{"location":"203.0.113.1"}}}"#
             )
         }
